@@ -91,15 +91,28 @@ function scoreDrill(s){
  return panel('Team score · '+score,'<p>'+present+'/6 roles checked in within 15 minutes</p><p>'+delivered.length+' received · '+ready+' prepared · '+(closed.length-delivered.length)+' cancelled</p><small>Across closed trips in this view. One point for receipt and one for confirmed preparation on a received trip. Cancellations earn zero. Attendance is separate.</small>')
 }
 function labMap(run,roads){
- const point=i=>[26+(nodes[i][0]-26.85)*4100,128-(nodes[i][1]-75.797)*3900]
- const line=path=>path.map(i=>point(i).join(',')).join(' ')
- const paths=[[0,1,2,3,4,5,6,7,8],[0,9,10,11,8],[1,9,2],[3,9],[5,10,6],[7,11]]
- const colors=['#57e4bf','#f7c873','#9dbbff']
- return '<svg viewBox="0 0 310 170" width="100%" role="img" aria-label="Scenario routes on the Jaipur training network"><rect width="310" height="170" rx="16" fill="#102f36"/>'+
- paths.map(p=>'<polyline fill="none" stroke="#53747b" stroke-width="3" points="'+line(p)+'"/>').join('')+
- run.slice(0,3).map((r,i)=>r.path?'<polyline fill="none" stroke="'+colors[i]+'" stroke-width="'+(8-3*i)+'" points="'+line(r.path)+'"/>':'').join('')+
- nodes.map((_,i)=>'<circle cx="'+point(i)[0]+'" cy="'+point(i)[1]+'" r="4" fill="'+(blocked(roads[i])?'#ff7766':'white')+'"/>').join('')+
- gates.map((v,i)=>'<text x="'+point(v)[0]+'" y="'+(point(v)[1]+22)+'" fill="white" font-size="10" text-anchor="middle">'+labNames[i]+'</text>').join('')+'</svg>'
+ const points=[[62,198],[145,189],[224,192],[312,176],[391,181],[473,163],[552,167],[633,149],[708,144],[224,87],[475,70],[629,63]]
+ const line=path=>path.map(i=>points[i].join(',')).join(' ')
+ const edges=[[0,1,2,3,4,5,6,7,8],[0,9,10,11,8],[1,9,2],[3,9],[5,10,6],[7,11]]
+ const colors=['#167c4a','#c27418','#375ca0']
+ let svg='<svg viewBox="0 0 780 340" width="100%" role="img" aria-label="Jaipur corridor schematic with labeled junctions"><defs><pattern id="blocks" width="52" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><rect width="52" height="38" fill="#eee9df"/><rect width="48" height="34" fill="#e4ded2" stroke="#fffdf6" stroke-width="3" rx="4"/></pattern></defs><rect width="780" height="340" rx="18" fill="url(#blocks)"/><path fill="#ccddbd" d="M0 78L125 50L140 100L0 130ZM537 334L536 282L780 233V340Z"/>'
+ for(const p of edges)for(const [color,w] of [['#c8bfae',18],['#fffdf6',14]])svg+='<polyline fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linejoin="round" points="'+line(p)+'"/>'
+ run.slice(0,3).forEach((r,i)=>{
+  if(r.path)svg+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="'+(12-4*i)+'" stroke-linejoin="round" stroke-linecap="round" points="'+line(r.path)+'"/>'
+ })
+ points.forEach(([x,y],i)=>{
+  const closed=blocked(roads[i])
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(i<8?10:6)+'" stroke="white" stroke-width="3" fill="'+(closed?'#be3b2b':'#36533e')+'"/>'
+  if(i<8){
+   const dy=i%2?286:238
+   svg+='<path d="M'+x+' '+(y+11)+'V'+(dy-17)+'" stroke="#81796b" stroke-dasharray="3 3"/><g transform="translate('+x+' '+dy+')" text-anchor="middle"><rect x="-61" y="-16" width="122" height="43" rx="9" fill="#fffdf8"/><text font-size="13" font-weight="700" fill="#233d2c">'+junctions[i]+'</text><text y="18" fill="'+(closed?'#b3341e':'#516350')+'" font-size="12">'+(closed?'Closed':'Density '+(roads[i]?.density||0))+'</text></g>'
+  }
+ })
+ gates.forEach((v,i)=>{
+  const [x,y]=points[v]
+  svg+='<g transform="translate('+x+' '+(y-34)+')"><rect x="-42" y="-16" width="84" height="28" rx="14" fill="#36533e"/><text text-anchor="middle" y="3" font-weight="600" font-size="15" fill="white">+ '+labNames[i]+'</text></g>'
+ })
+ return '<div class="labViewport" tabindex="0">'+svg+'</svg></div>'
 }
 const labSettings={traffic:1,hour:9,source:0,fault:0,policy:1,wait0:8,wait1:9,wait2:4,exclude:0}
 const labPresets=[['Normal traffic',1,0,0],['Heavy traffic',3,0,0],['Reduce disruption',1,0,1],['GPS failure',1,4,1],['Road diversion',1,1,1]]
@@ -159,7 +172,7 @@ function labPanel(s){
  return '<div id="resilience">'+panel('Jaipur 8-junction Corridor Lab',
  '<p>Fictional network · local what-if exercise only. Changes stay on this device.</p>'+
  '<div class="labHead"><span>Simulation mode &middot; Practice only</span>Choose a scenario</div>'+presets+
- '<div class="labSetup"><div><h3>Tonk Road &amp; JLN Marg</h3>'+labMap(run,roads)+'<small>First three calls in priority order &middot; mint, gold, blue. Red dots mark closures.</small></div><div><h3>Parameters &amp; fault testing</h3>'+
+ '<div class="labSetup"><div><h3>Tonk Road &amp; JLN Marg</h3>'+labMap(run,roads)+'<small>First three calls in priority order &middot; green, amber, blue. Red dots mark closures.</small></div><div><h3>Parameters &amp; fault testing</h3>'+
  (s?choose('source','Inputs',['Three practice calls','Workspace snapshot']):'')+
  choose('fault','Incident',['Normal','Gandhi Nagar closed','Central unavailable','Rambagh signal failure','GPS loss · 90 s pause','Network loss · 150 s pause','Fleet breakdown · 300 s pause'])+
  choose('traffic','Junction density (capped at 100)',['50%','100%','150%','200%'])+

@@ -115,7 +115,7 @@ function overviewMap(roads,selectable){
   const [x,y]=coords[i],mode=roads[i]?.mode||'Auto'
   return '<button type="button" class="stop '+(mode==='Auto'?'':'changed')+'" style="left:'+x/5+'%;top:'+y/4.9+'%" '+(selectable?'data-place="'+i+'"':'disabled')+'><span>'+name+(mode==='Auto'?'':' · '+esc(mode))+'</span></button>'
  }).join('')
- return '<div class="miniMap"><svg viewBox="0 0 500 490" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">'+strokes+'</g></svg>'+points+'<small>JAIPUR · MODEL</small></div>'
+ return '<div class="miniMap"><svg viewBox="0 0 500 490" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fffdf8" stroke-width="19" stroke-linecap="round">'+strokes+'</g><g fill="none" stroke="#8a9980" stroke-width="4" stroke-dasharray="8 5">'+strokes+'</g></svg>'+points+'<small>JAIPUR &middot; 8 JUNCTIONS</small></div>'
 }
 function trend(trips){
  const max=Math.max(1,...categories.map((_,i)=>trips.filter(c=>c.category===i).length))

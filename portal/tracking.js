@@ -54,7 +54,7 @@ function drawMap(){
  const line=(pts,color,width)=>'<polyline points="'+pts.map(p=>projectPoint(p).join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round"/>'
  let svg='<svg id="modelMap" viewBox="0 0 500 490" aria-label="Illustrative Jaipur junction network"><text x="20" y="25" fill="#305b50">N ↑</text>'
  for(const [a,b] of edges)svg+=line([nodes[a],nodes[b]],'#b8cdc3',9)
- if(routeModel)svg+=line(routeModel.points,'#07735b',7)
+ if(routeModel)svg+=line(routeModel.points,'#fffdf7',18)+line(routeModel.points,'#124535',12)+line(routeModel.points,'#249859',7)
  nodes.forEach((p,i)=>{
   const [x,y]=projectPoint(p)
   const mode=conditionsById[i]?.mode||'Auto'
@@ -63,7 +63,7 @@ function drawMap(){
  })
  const [x,y]=projectPoint(ends[c.destination])
  svg+='<g transform="translate('+x+' '+y+')"><rect x="-12" y="-12" width="24" height="24" rx="6" fill="#153d35"/><path stroke="white" stroke-width="4" d="M-7 0H7M0 -7V7"/></g>'
- if(routeModel)svg+='<g id="vehicle" pointer-events="none"><circle r="17" fill="#f9b843" stroke="#153d35" stroke-width="3"/><rect x="-10" y="-7" width="20" height="14" rx="3" fill="white"/><path stroke="#096650" stroke-width="3" d="M-5 0H5M0 -5V5"/></g>'
+ if(routeModel)svg+='<g id="vehicle" pointer-events="none"><circle r="17" fill="#24593e" stroke="#ffffff" stroke-width="3"/><rect x="-10" y="-7" width="20" height="14" rx="3" fill="white"/><path stroke="#096650" stroke-width="3" d="M-5 0H5M0 -5V5"/></g>'
  byId('diagram').innerHTML=svg+'</svg>'
  byId('roadHint').textContent='To '+destinations[c.destination]+' · Tap a junction for details. Red marks a closed entry.'
  byId('progress').textContent=routeModel?'':'No available path'

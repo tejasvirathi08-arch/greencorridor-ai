@@ -3,7 +3,7 @@ let streetFrame=null,streetTimer,streetReady=false,preferStreets=true
 const lngLat=([lat,lng])=>[lng,lat]
 function streetRoute(){
  return {
-  type:'route',points:routeModel?routeModel.points.map(lngLat):[],
+  type:'route',km:routeModel?.total.toFixed(1),points:routeModel?routeModel.points.map(lngLat):[],
   destination:lngLat(ends[selectedTrip.destination]),hospital:destinations[selectedTrip.destination],
   pickup:selectedTrip.pickup,following,
   stops:nodes.map((point,i)=>({point:lngLat(point),name:roadNames[i],mode:conditionsById[i]?.mode||'Auto'}))
@@ -52,7 +52,7 @@ function syncStreetMap(){
  frame.title='Jaipur training route on a street map'
  frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox')
  frame.referrerPolicy='no-referrer'
- frame.src='./map.html'+(document.body.dataset.theme==='dark'?'#dark':'')
+ frame.src='./map.html?v=jaipur-2'+(document.body.dataset.theme==='dark'?'#dark':'')
  streetMode(false,'Loading street map...')
  byId('streetHost').append(frame)
  streetTimer=setTimeout(unavailable,18000)
@@ -64,6 +64,7 @@ function installStreetControls(){
  window.addEventListener('message',event=>{
   if(!streetFrame||event.source!==streetFrame.contentWindow||!selectedTrip)return
   const data=event.data
+  if(data?.type==='fit'&&following)byId('zoom').onclick()
   if(data?.type==='failed')return unavailable()
   if(data?.type==='ready'){
    clearTimeout(streetTimer)

@@ -15,15 +15,41 @@ html,body,#map{margin:0;width:100%;height:100%;background:#dce9e3;font:14px syst
 .hospital,.vehicle{width:32px;height:32px;border-radius:10px;font-size:21px;cursor:default;pointer-events:none}
 .vehicle{width:42px;background:#ffca5e;color:#113f37;border-radius:16px;z-index:4}
 .hospital{background:#0a5749;z-index:3}
+
+#map .maplibregl-canvas{filter:saturate(.78) sepia(.09)}
+#map .pin{background:#238450;border:3px solid #fffdf7;box-shadow:0 0 0 1px #25462c55,0 2px 6px #273e3233}
+#map .pin.off{background:#9ca78b;width:13px;height:13px}
+#map .pin.closed{background:#b8392b}#map .pin.hold{background:#b96b0d}
+#map .start,#map .hospital{width:32px;height:32px;border-radius:50%;background:#405c46;font-weight:700;z-index:3}
+#map .vehicle{width:42px;height:42px;border-radius:50%;color:#fff;background:#185238;box-shadow:0 0 0 9px #20945944,0 3px 10px #24362855}
+#map .vehicle svg{width:28px;fill:none}
+#map .pin[data-label]:after{content:attr(data-label);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);color:#213627;background:#fcfaf5;padding:4px 8px;border-radius:8px;font:600 11px system-ui;white-space:nowrap;box-shadow:0 1px 4px #3333}
+body.quiet #map :is(.off,.stop){display:none}
+.tools,.ends{position:absolute;left:10px;display:flex;gap:6px;pointer-events:none;z-index:6}
+.tools{top:10px;right:50px;flex-wrap:wrap}.ends{bottom:32px;right:10px}
+.tools>*,.ends span{background:#fdfbf6;color:#263a2a;border:1px solid #dedad0;box-shadow:0 2px 6px #12281520;border-radius:10px;padding:8px 10px;font:600 12px system-ui}
+.tools button{pointer-events:auto;cursor:pointer}
+.tools button[aria-pressed=true],#length{background:#405c46;color:white;border-color:#405c46}
+.ends span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ends span:before{content:'';display:inline-block;width:9px;height:9px;background:#25854e;border-radius:50%;margin-right:6px}
+.ends span+span:before{background:#405c46}
+@media(max-width:380px){.tools>*{font-size:11px;padding:7px}.ends span{font-size:11px}}
 </style></head><body>
 <div id="map" aria-label="Simulated ambulance corridor in Jaipur"></div>
+<div class="tools"><strong id="length">Jaipur drill</strong><button id="toggleStops" aria-pressed="true">Junctions</button><button id="fit">Fit route</button></div>
+<div class="ends"><span id="from">Pickup</span><span id="to">Hospital</span></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.1/maplibre-gl.js"></script>
 <script>
 const send=data=>parent.postMessage(data,'*')
+const ui=id=>document.getElementById(id)
+ui('toggleStops').onclick=()=>ui('toggleStops').setAttribute('aria-pressed',String(!document.body.classList.toggle('quiet')))
+ui('fit').onclick=()=>{send({type:'fit'});lastFollow=false;fit()}
 let map,vehicle,pins=[],lastFollow=false,bounds,ready=false
 function pin(point,kind,title,text,index){
  const el=document.createElement(index==null?'div':'button')
  el.className='pin '+kind
+ if(kind==='start')el.dataset.label='Pickup'
+ if(kind==='hospital')el.dataset.label='Hospital'
  el.title=title
  el.setAttribute('aria-label',title)
  el.textContent=text
@@ -32,10 +58,13 @@ function pin(point,kind,title,text,index){
  return new maplibregl.Marker({element:el}).setLngLat(point).addTo(map)
 }
 function fit(){
- if(bounds&&!lastFollow&&map.getContainer().clientWidth)map.fitBounds(bounds,{padding:48,maxZoom:15,duration:0})
+ if(bounds&&!lastFollow&&map.getContainer().clientWidth)map.fitBounds(bounds,{padding:{top:80,left:46,right:46,bottom:94},maxZoom:15,duration:0})
 }
 function route(data){
  map.resize()
+ ui('from').textContent=data.stops[data.pickup].name
+ ui('to').textContent=data.hospital
+ ui('length').textContent=data.km?data.km+' km drill':'No route'
  pins.forEach(p=>p.remove())
  pins=[]
  if(vehicle){vehicle.remove();vehicle=null}
@@ -43,12 +72,12 @@ function route(data){
  if(map.getSource('drill'))map.getSource('drill').setData(line)
  else{
   map.addSource('drill',{type:'geojson',data:line})
-  for(const [id,color,width] of [['outline','#08463e',10],['corridor','#3ce79c',6]]){
-   map.addLayer({id,type:'line',source:'drill',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':width}})
+  for(const [id,color,width] of [['halo','#ffffff',14],['outline','#124535',9],['corridor','#249859',6],['direction','#ecfff3',2]]){
+   map.addLayer({id,type:'line',source:'drill',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':width,...(id==='direction'?{'line-dasharray':[2,6]}:{})}})
   }
  }
  data.stops.forEach(({point,name,mode},i)=>{
-  const [kind,text]=mode==='Hold'?['hold','II']:mode!=='Auto'?['closed','X']:i===data.pickup?['start','P']:['','']
+  const [kind,text]=mode==='Hold'?['hold','II']:mode!=='Auto'?['closed','X']:i===data.pickup?['start','A']:[data.points.some(p=>p[0]===point[0]&&p[1]===point[1])?'stop':'off','']
   pins.push(pin(point,kind,name+' - '+mode,text,i))
  })
  pins.push(pin(data.destination,'hospital',data.hospital,'+'))

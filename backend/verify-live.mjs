@@ -4,11 +4,15 @@ import { createHash } from 'node:crypto'
 const normalize = html => html.replace(/\r\n/g, '\n').trim()
 try {
   const local = readFileSync(new URL('../dist/online/index.html', import.meta.url), 'utf8')
-  const response = await fetch('https://greencorridor-ai.netlify.app/', {
+  const response = await fetch('https://greencorridor-ai.vercel.app/', {
     redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(20000)
   })
   console.log('Website status', response.status)
-  if (response.status !== 200) throw Error('Check the production URL in Netlify.')
+  if (response.status !== 200) throw Error('Check the production URL in Vercel.')
+  const mapResponse = await fetch('https://greencorridor-ai.vercel.app/map.html?v=jaipur-2', {redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(20000)})
+  const expectedMap=normalize(readFileSync(new URL('../dist/online/map.html',import.meta.url),'utf8'))
+  if(!mapResponse.ok||normalize(await mapResponse.text())!==expectedMap)throw Error('Street map does not match the latest local file.')
+  console.log('Verified Jaipur street map with Junctions and Fit route controls.')
   const live = normalize(await response.text())
   const expected = normalize(local)
   const hud = /<script\s+async\s+src=(["'])\/\.netlify\/scripts\/hud(?:\?[^"'<>\s]*)?\1(?:\s+data-(?:nf-variant|netlify-site-id|app-host|account-tier)=(?:"[^"<>]*"|'[^'<>]*'))+\s*><\/script>/i
@@ -31,7 +35,7 @@ try {
       const src = attrs.match(/\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i)
       if (src) {
         try {
-          const url = new URL(src[1] ?? src[2] ?? src[3], response.url || 'https://greencorridor-ai.netlify.app/')
+          const url = new URL(src[1] ?? src[2] ?? src[3], response.url || 'https://greencorridor-ai.vercel.app/')
           console.log('Extra script origin', /^https?:$/.test(url.protocol) ? url.origin : 'non-web URL')
           if (/^https?:$/.test(url.protocol)) {
             const path = url.pathname.split('/').map(part =>
@@ -45,7 +49,7 @@ try {
         console.log('Extra inline script, characters', body.length)
         console.log('Inline SHA-256', createHash('sha256').update(body).digest('hex'))
       }
-      const markers = [...new Set(block.match(/netlify[-_ ]?(?:rum|identity|drawer|toolbar|analytics)|netlify-rum\.netlify\.app|cloudflareinsights|googletagmanager|google-analytics|data-cfasync|email-decode/gi))]
+      const markers = [...new Set(block.match(/netlify[-_ ]?(?:rum|identity|drawer|toolbar|analytics)|netlify-rum\.vercel\.app|cloudflareinsights|googletagmanager|google-analytics|data-cfasync|email-decode/gi))]
       console.log('Recognized text clues', markers.join(', ') || 'none')
     }
     const policy = html => html.match(/<meta\b[^>]*http-equiv=["']Content-Security-Policy["'][^>]*>/gi) ?? []
@@ -77,7 +81,7 @@ try {
       const css = normalize(readFileSync(new URL('../portal/' + file, import.meta.url), 'utf8'))
       console.log(file, live.includes(css) ? 'found' : 'exact text not found')
     }
-    const index = await fetch('https://greencorridor-ai.netlify.app/index.html?verify=' + Date.now(), {
+    const index = await fetch('https://greencorridor-ai.vercel.app/index.html?verify=' + Date.now(), {
       redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(20000)
     })
     const page = normalize(await index.text())
