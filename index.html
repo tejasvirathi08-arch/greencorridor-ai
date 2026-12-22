@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; worker-src 'self'; frame-src 'self'; connect-src https://gqgmabllkokwfzwmjjly.supabase.co wss://gqgmabllkokwfzwmjjly.supabase.co; script-src 'sha256-2fJkfG2WYYyOEhYq1UrilB8LHnGW6qVcwko0377GjXU='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; worker-src 'self'; frame-src 'self'; connect-src https://gqgmabllkokwfzwmjjly.supabase.co wss://gqgmabllkokwfzwmjjly.supabase.co; script-src 'sha256-I8S4n6xsun8I4F9CFqWkuPdFPPrzHL533PNfzvxdPCg='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="google-site-verification" content="_z267X1o0xPlvN1OiXmuKhw_a2YJOTlkU3q6k0vlyaw" />
 <title>GreenCorridor AI | Jaipur Ambulance Dispatch Training</title>
 <meta name="description" content="Practice ambulance dispatch, traffic coordination and hospital handover in a shared Jaipur training simulation. For fictional exercises only.">
@@ -294,6 +294,56 @@ body[data-client=apk][data-role]{padding:16px 14px calc(96px + env(safe-area-ins
 #nav button{font-size:11px}
 }
 
+/* Stitch training screens */
+body:not([data-theme=dark]):is([data-role=driver],[data-role=traffic],[data-role=command]),body.labPage{
+ --bg:#f4f0e8;--panel:#fcfaf6;--ink:#2a2925;--sub:#56554d;--line:#dfddd5;--soft:#eae1d2;--accent:#425e48;--primary:#415b46;--on:white;background:var(--bg);color:var(--ink)
+}
+body:is([data-role=driver],[data-role=traffic],[data-role=command]) :is(article,section,#nav,.metrics>div){border-color:var(--line);box-shadow:none}
+body:is([data-role=driver],[data-role=traffic],[data-role=command]) :is(button,select,input){border-radius:10px}
+body:not([data-theme=dark]):is([data-role=driver],[data-role=traffic],[data-role=command]) #nav button[aria-current=true]{background:#e9dfcf;color:#29372d}
+#routeBrief{background:#425c48;color:white;padding:16px;border-radius:16px;margin:12px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#routeBrief[hidden]{display:none}
+#routeBrief .ico{width:38px;height:38px;background:#faf9f4;color:#425c48;border-radius:9px;padding:7px}
+#routeBrief div{flex:1 1 145px}
+#routeBrief strong{font-size:23px;display:block;letter-spacing:-.035em}
+#routeBrief span{font-size:12px;background:#216b42;color:#fff;padding:6px 10px;border-radius:22px}
+#routeBrief small{width:100%;border-top:1px solid #ffffff44;padding-top:8px;color:white}
+[data-role=driver][data-tab=home] #layout:has(#tracker:not([hidden])) .metrics{display:none}
+[data-role=driver] #tracker #streetHost iframe{height:clamp(280px,44vh,580px)}
+[data-role=driver] .queue article{border-radius:24px;padding:20px}
+[data-role=driver] .queue article button{width:100%;min-height:48px}
+.opsHead,.labHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.opsHead b,.labHead span{font-size:12px;padding:6px 12px;background:#c3f5cc;color:#153a26;border-radius:22px}
+.opsHead input{min-width:0;flex:1 1 165px;width:100%;padding:10px;border:1px solid var(--line)}
+.opsTrips article{padding:15px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px}
+.opsTrips article[hidden]{display:none}
+.opsTrips button,.labHead a{padding:9px 13px;color:var(--on);background:var(--primary);border:none;border-radius:9px;text-decoration:none;font-weight:600;font-size:13px;cursor:pointer}
+.opsTrips h3{font-size:16px;margin:8px 0}
+.opsTrips mark{background:#ffdbd8;color:#622b25;border-radius:20px;padding:4px 8px;font-size:12px;float:right}
+.opsTrips p{font-size:14px;margin:8px 0}
+body.labPage main,body.labPage header{max-width:1320px;padding:18px 4%}
+body.labPage header{color:#425c48;padding-bottom:0}
+.labPage h1{font-size:clamp(24px,3vw,34px);margin:0}
+#resilience .labHead span{background:#ffecd5;color:#553917}
+.labPresets,.labResults,.labSetup{display:grid;gap:12px;margin:14px 0}
+.labPresets{grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}
+.labPresets button,.labResults div,.labSetup>div,#resilience .labCompare{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel);color:var(--ink);min-width:0}
+.labPresets button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left;margin:0}
+.labPresets button[aria-pressed=true],.labResults div:nth-child(2){background:#425c48;color:white}
+.labResults{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.labResults strong{display:block;font-size:24px;letter-spacing:-.035em}
+.labResults span{font-size:13px}
+.labSetup svg{display:block;margin:12px auto;max-height:440px}
+.labSetup select{width:100%;min-width:0;color:var(--ink);background:var(--bg);border:1px solid var(--line)}
+.labSetup .waits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.labSetup label{display:block;min-width:0}
+#resilience .labCompare{margin:16px 0}
+.labPage article,.labPage details{background:var(--panel);border:1px solid var(--line)}
+@media(min-width:960px){
+ .labPage .labSetup,[data-client=site] #resilience .labSetup{grid-template-columns:minmax(0,1.7fr) minmax(305px,1fr)}
+ [data-client=site][data-role=traffic][data-tab=home] #layout:has(#tracker:not([hidden])){grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr)}
+}
+
 </style></head><body>
 <svg class="watermark" aria-hidden="true" focusable="false" width="100%" height="100%">
 <defs>
@@ -353,7 +403,7 @@ Fictional drills only. No ambulance is dispatched and no public signals are chan
 <dialog id="verifyDialog" style="max-width:min(92vw,400px);border:0;border-radius:16px"><h2>Authenticator verification</h2><p id="factorHelp" style="overflow-wrap:anywhere"></p><label>Six-digit code<input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><p id="factorError" role="alert"></p><button id="verifyFactor">Verify</button> <button class="secondary" id="cancelFactor">Cancel</button></dialog>
 <section id="login"><div class="app-brand"><span aria-hidden="true" class="emblem"></span><h1>GreenCorridor AI</h1></div><h2 id="loginTitle">Join your training group</h2>
 <button hidden type="button" id="googleLogin">Continue with Google</button>
-<div hidden id="googleBrowser">For Google sign-in, open greencorridor-ai.netlify.app in Chrome. Your session will stay in Chrome.</div>
+<div hidden id="googleBrowser">For Google sign-in, open greencorridor-ai.vercel.app in Chrome. Your session will stay in Chrome.</div>
 <form id="auth"><label>Email<input type="email" name="email" autocomplete="username" required></label>
 <label>Password<span class="pass"><input id="password" name="password" autocomplete="current-password" type="password" required><button id="reveal" type="button" aria-label="Show password">Show</button></span></label>
 <button value="login">Sign in</button><button class="secondary" value="signup">Create account</button></form>
@@ -374,7 +424,7 @@ Fictional drills only. No ambulance is dispatched and no public signals are chan
 <div class="titleRow"><h1 id="roleTitle"></h1><span id="connection"></span><button hidden id="previewRoute" class="secondary">Preview Jaipur map</button></div>
 <div id="layout">
 <section id="tracker" hidden><div class="row"><h2 id="journeyHeading">Journey map</h2><b class="tag">Simulated · No GPS</b></div><label id="tripPicker">Follow trip<select id="follow"></select></label>
-<div id="mapModes" hidden><button id="streets" aria-pressed="true">Street map</button><button id="schematic" aria-pressed="false">Diagram</button></div>
+<div id="routeBrief" hidden></div><div id="mapModes" hidden><button id="streets" aria-pressed="true">Street map</button><button id="schematic" aria-pressed="false">Diagram</button></div>
 <div id="mapStatus" role="status"></div>
 <div id="streetHost" hidden></div>
 <div id="diagram"></div><div class="row"><button id="zoom" class="secondary">Follow vehicle</button><span id="progress"></span></div><p id="roadHint">Select a junction to inspect conditions.</p></section>
@@ -453,7 +503,7 @@ const screens={
  citizen:['My journey','Journey','home','Roads','route'],
  driver:['Driver console','Route','route','Roads','pin'],
  hospital:['Hospital dispatch','Queue','unit','Capacity','bed'],
- traffic:['Traffic control','Junctions','route','Trips','unit'],
+ traffic:['Jaipur Central Command','Junctions','route','Trips','unit'],
  command:['Command centre','Overview','chart','Network','route'],
  admin:['Control centre','Overview','chart','Members','team']
 }
@@ -462,7 +512,7 @@ function preference(name,value){
  try{if(value!==undefined)localStorage.setItem(name,value);return localStorage.getItem(name)}catch{return ''}
 }
 function setTheme(){
- const dark=(manualTheme||(['command','traffic'].includes(activeRole)?'dark':'light'))==='dark'
+ const dark=(manualTheme||'light')==='dark'
  if(document.body)document.body.dataset.theme=dark?'dark':'light'
  if(typeof streetFrame!=='undefined'&&streetFrame)restartStreetMap()
  byId('theme').innerHTML=icon(dark?'sun':'moon')
@@ -726,6 +776,16 @@ function marker(){
  if(!selectedTrip||!routeModel)return
  const ratio=modelRatio(selectedTrip,Date.now())
  const position=pointAt(routeModel,ratio)
+ const brief=byId('routeBrief')
+ if(brief&&!brief.hidden){
+  let remaining=routeModel.total*ratio,i=0
+  while(i<routeModel.lengths.length-1&&remaining>=routeModel.lengths[i])remaining-=routeModel.lengths[i++]
+  const next=routeModel.points[i+1]
+  const name=roadNames[nodes.indexOf(next)]||destinations[selectedTrip.destination]
+  const metres=Math.round(1000*Math.max(0,routeModel.lengths[i]-remaining))
+  const label=metres>999?(metres/1000).toFixed(1)+' km':metres+' m'
+  brief.innerHTML=icon('route')+'<div><strong>'+label+'</strong>'+esc(name)+'</div><span>'+esc(selectedTrip.stage)+'</span><small>Simulated route &middot; '+esc(destinations[selectedTrip.destination])+'</small>'
+ }
  moveStreetVehicle(position)
  const [x,y]=projectPoint(position)
  byId('vehicle')?.setAttribute('transform','translate('+x+' '+y+')')
@@ -737,6 +797,8 @@ function drawMap(){
  if(!selectedTrip)return
  const c=selectedTrip
  routeModel=geometry(c,conditionsById)
+ const brief=byId('routeBrief')
+ if(brief)brief.hidden=!routeModel||activeRole!=='driver'
  const edges=[[0,9],[1,9],[2,9],[9,10],[10,11],[11,8],[10,5],[11,7],[9,3],[10,6]]
  for(let i=0;i<8;i++)edges.push([i,i+1])
  const line=(pts,color,width)=>'<polyline points="'+pts.map(p=>projectPoint(p).join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round"/>'
@@ -1137,7 +1199,9 @@ function view(s){
   main=queue
   extra=panel('Update capacity',form('capacity','Update beds',select('id','Hospital',destinations)+num('beds','Available beds',999)))+network
  }else if(role==='traffic'){
-  main=(!trackedNow?overviewMap(roads,true):'')+panel('Junction controls',form('road','Apply change',select('id','Junction',junctions)+select('mode','Condition',choices(['Auto','Hold','Roadblock','Accident','Failure']))+num('density','Density 0–100',100)))+panel('Road conditions',roadInfo||'No active changes')
+  const fleet=active.filter(c=>c.destination!=null)
+  const trips=fleet.map(c=>'<article><mark>Severity '+c.priority+'</mark><b>#'+esc(c.id.slice(0,8))+'</b><h3>'+junctions[c.pickup]+' &rarr; '+destinations[c.destination]+'</h3><p>'+esc(c.stage)+' &middot; '+(geometry(c,roads)?geometry(c,roads).total.toFixed(1)+' km modeled':'Route unavailable')+'</p><button type="button" data-track="'+esc(c.id)+'">View route</button></article>').join('')
+  main=(!trackedNow?overviewMap(roads,true):'')+'<div class="opsHead"><b>'+fleet.filter(c=>c.stage==='corridor').length+' active corridors</b><input id="opsSearch" type="search" placeholder="Search pickup or trip ID" aria-label="Filter active ambulances"></div><div class="opsTrips"><h2>Active ambulances</h2>'+trips+'<p id="opsEmpty" '+(trips?'hidden':'')+'>No matching trips</p></div>'+panel('Junction controls',form('road','Apply change',select('id','Junction',junctions)+select('mode','Condition',choices(['Auto','Hold','Roadblock','Accident','Failure']))+num('density','Density 0–100',100)))+panel('Road conditions',roadInfo||'No active changes')
   extra=queue
  }else{
   main=(role==='command'&&!trackedNow?overviewMap(roads,false):'')+queue
@@ -1410,6 +1474,15 @@ function labMap(run,roads){
  gates.map((v,i)=>'<text x="'+point(v)[0]+'" y="'+(point(v)[1]+22)+'" fill="white" font-size="10" text-anchor="middle">'+labNames[i]+'</text>').join('')+'</svg>'
 }
 const labSettings={traffic:1,hour:9,source:0,fault:0,policy:1,wait0:8,wait1:9,wait2:4,exclude:0}
+const labPresets=[['Normal traffic',1,0,0],['Heavy traffic',3,0,0],['Reduce disruption',1,0,1],['GPS failure',1,4,1],['Road diversion',1,1,1]]
+board.addEventListener?.('click',e=>{
+ const preset=labPresets[e.target.dataset?.preset]
+ if(!preset)return
+ const [,traffic,fault,policy]=preset
+ Object.assign(labSettings,{traffic,fault,policy})
+ byId('resilience').outerHTML=labPanel(lastState?JSON.parse(lastState):null)
+ byId('resilience').querySelector('[data-preset="'+e.target.dataset.preset+'"]').focus({preventScroll:true})
+})
 function labPanel(s){
  const settings=labSettings
  function choose(key,label,items){
@@ -1445,8 +1518,20 @@ function labPanel(s){
    '<h3>'+labNames[r.i]+' · '+minutes(r.total)+' min</h3><p>'+minutes(r.time)+' min to door + '+waits[r.i]+' min wait</p><p>'+r.path.map(v=>roadNames[v]).join(' → ')+'</p><small>'+Math.round(r.hold)+' s conflict delay · '+r.impact+' impact points'+(diff===null?'':' · '+(diff>0?'+':'')+diff+' s vs baseline')+'</small>':
    '<p>Unserved · check access, assigned destination and available beds.</p>')+'</article>'
  }).join('')
- return '<div id="resilience">'+panel('Jaipur resilience lab',
+ function totals(rows){
+  const routed=rows.filter(r=>r.path)
+  return [routed.length,rows.length,routed.length?minutes(routed.reduce((sum,r)=>sum+r.total,0)/routed.length):'',routed.reduce((sum,r)=>sum+r.impact,0)]
+ }
+ const before=totals(baseline),after=totals(run)
+ const same=run.length>0&&run.every((r,i)=>!!r.path===!!baseline[i].path)&&after[0]>0
+ const csv=[['Simulated policy','Routed','Calls','Mean minutes','Impact points'],['Fastest before incident',...before],['Selected scenario',...after],['Restored',...totals(restored)]].map(row=>row.join(',')).join('\r\n')
+ const cards=[['Baseline mean',before[2]?before[2]+' min':'N/A'],['Scenario mean',after[2]?after[2]+' min':'N/A'],['Impact points saved',same?before[3]-after[3]:'N/A'],['Calls routed',after[0]+' / '+after[1]]]
+ const compare='<div class="labCompare"><div class="labHead"><h3>Before &amp; after comparison</h3><a download="Jaipur-comparison.csv" href="data:text/csv;charset=utf-8,'+encodeURIComponent(csv)+'">Download comparison CSV</a></div><div class="labResults">'+cards.map(([label,value])=>'<div><span>'+label+'</span><strong>'+value+'</strong></div>').join('')+'</div>'
+ const presets='<div class="labPresets">'+labPresets.map(([name,t,f,p],i)=>'<button type="button" data-preset="'+i+'" aria-pressed="'+(settings.traffic===t&&fault===f&&settings.policy===p)+'">'+(i+1)+'. '+name+'</button>').join('')+'</div>'
+ return '<div id="resilience">'+panel('Jaipur 8-junction Corridor Lab',
  '<p>Fictional network · local what-if exercise only. Changes stay on this device.</p>'+
+ '<div class="labHead"><span>Simulation mode &middot; Practice only</span>Choose a scenario</div>'+presets+
+ '<div class="labSetup"><div><h3>Tonk Road &amp; JLN Marg</h3>'+labMap(run,roads)+'<small>First three calls in priority order &middot; mint, gold, blue. Red dots mark closures.</small></div><div><h3>Parameters &amp; fault testing</h3>'+
  (s?choose('source','Inputs',['Three practice calls','Workspace snapshot']):'')+
  choose('fault','Incident',['Normal','Gandhi Nagar closed','Central unavailable','Rambagh signal failure','GPS loss · 90 s pause','Network loss · 150 s pause','Fleet breakdown · 300 s pause'])+
  choose('traffic','Junction density (capped at 100)',['50%','100%','150%','200%'])+
@@ -1454,11 +1539,11 @@ function labPanel(s){
  choose('exclude','Facility missing the required service',['None',...labNames])+
  '<div class="waits">'+labNames.map((name,i)=>choose('wait'+i,name+' wait (min)',Array.from({length:61},(_,n)=>n))).join('')+'</div>'+
  '<p>Eligible beds · '+beds.map((b,i)=>labNames[i]+' '+b).join(' / ')+'</p>'+
- labMap(run,roads)+'<small>First three calls in priority order · mint, gold, blue. Red dots mark closures.</small>'+
+ '</div></div>'+compare+
  '<div aria-live="polite"><small>Fastest policy before incident</small><p>'+summary(baseline)+'</p><small>Selected scenario</small><p>'+summary(run)+'</p>'+
- (fault?'<small>After repair ? same policy, restarting all calls with the incident cleared</small><p>'+summary(restored)+'</p>':'')+'</div>'+
+ (fault?'<small>After repair &middot; same policy, restarting all calls with the incident cleared</small><p>'+summary(restored)+'</p>':'')+'</div></div>'+
  (results||'<p>No eligible calls. Try the practice set.</p>')+
- '<h3>Standby demand</h3><details'+(labError?' open':'')+'><summary>Load hourly counts (CSV)</summary><p>Paste aggregate data only. Use Jaipur local time, hours 0?23. Missing zones count as zero on reported dates. Include zero-count days. Data stays in memory until cleared or reloaded.</p><p>'+junctions.map((name,i)=>i+' '+name).join(' ? ')+'</p><label>Paste CSV and leave the field to apply<textarea style="width:100%" rows="4" data-lab="history" placeholder="date,hour,zone,count&#10;2026-01-01,9,0,12"></textarea></label><p role="alert">'+labError+'</p></details>'+
+ '<h3>Standby demand</h3><details'+(labError?' open':'')+'><summary>Load hourly counts (CSV)</summary><p>Paste aggregate data only. Use Jaipur local time, hours 0-23. Missing zones count as zero on reported dates. Include zero-count days. Data stays in memory until cleared or reloaded.</p><p>'+junctions.map((name,i)=>i+' '+name).join(' &middot; ')+'</p><label>Paste CSV and leave the field to apply<textarea style="width:100%" rows="4" data-lab="history" placeholder="date,hour,zone,count&#10;2026-01-01,9,0,12"></textarea></label><p role="alert">'+labError+'</p></details>'+
  (labHistory.length?choose('hour','Forecast hour',Array.from({length:24},(_,i)=>i+':00'))+
  '<label><input type="checkbox" data-lab="clearHistory"> Clear imported counts</label><p>'+labHistory.length+' rows loaded ? '+profile.days+' matching dates</p>'+
  (profile.days?'<p>Mean calls per hour ? '+profile.counts.map((n,i)=>junctions[i]+' '+n.toFixed(1)).join(' / ')+'</p>':''):'<p>Using '+(shared?'workspace receipts':'practice pickups')+'</p>')+
@@ -1807,7 +1892,23 @@ function activityExcel(events){
   'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+ns+'"><cols><col min="1" max="1" width="38" customWidth="1"/></cols><sheetData>'+data+'</sheetData></worksheet>'
  })
 }
+board.oninput=e=>{
+ if(e.target.id!=='opsSearch')return
+ const term=e.target.value.trim().toLowerCase()
+ let count=0
+ for(const item of board.querySelectorAll('.opsTrips article')){
+  item.hidden=!item.textContent.toLowerCase().includes(term)
+  if(!item.hidden)count++
+ }
+ byId('opsEmpty').hidden=count>0
+}
 board.onclick=e=>{
+ if(e.target.dataset?.track){
+  byId('follow').value=e.target.dataset.track
+  drawMap()
+  byId('tracker').scrollIntoView({block:'start'})
+  return
+ }
  const type=e.target.dataset?.report
  if(!type||!lastState)return
  const state=JSON.parse(lastState)
