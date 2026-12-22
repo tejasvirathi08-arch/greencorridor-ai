@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://tile.openstreetmap.org; worker-src 'self'; frame-src 'self'; connect-src https://gqgmabllkokwfzwmjjly.supabase.co wss://gqgmabllkokwfzwmjjly.supabase.co; script-src 'sha256-2qqTKJlTC3wvbNXfBmCn1rybnnQZk8k+mVWtrWdS4i4='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://tile.openstreetmap.org; worker-src 'self'; frame-src 'self'; connect-src https://gqgmabllkokwfzwmjjly.supabase.co wss://gqgmabllkokwfzwmjjly.supabase.co https://photon.komoot.io; script-src 'sha256-Nt8qUxqEmxfAbiOeiKFdZSXQy1MgQXHcwOpWy4XGvWg='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="google-site-verification" content="_z267X1o0xPlvN1OiXmuKhw_a2YJOTlkU3q6k0vlyaw" />
 <title>GreenCorridor AI | Jaipur Ambulance Dispatch Training</title>
 <meta name="description" content="Practice ambulance dispatch, traffic coordination and hospital handover in a shared Jaipur training simulation. For fictional exercises only.">
@@ -368,6 +368,15 @@ body:not([data-theme=dark]) :is(.miniMap,#diagram){background-color:#ece6dc;back
 .osmDot{position:absolute;transform:translate(-50%,-50%);width:21px;height:21px;background:#1265c6;border:3px solid white;box-shadow:0 0 0 8px #1265c62e,0 2px 5px #0004;border-radius:50%;box-sizing:border-box}
 .osmDot.driver{background:#087548;box-shadow:0 0 0 8px #0875482e,0 2px 5px #0004}
 .osmDot span{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);background:#fff;color:#153d35;font:600 12px system-ui;border-radius:7px;padding:5px 8px;white-space:nowrap;box-shadow:0 1px 6px #0003}
+form.placeSearch,#tracker form.placeSearch,#osmPanel form.placeSearch{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;margin:12px 0 6px}
+.placeSearch :is(button,input){margin:0;min-width:0;width:100%;min-height:44px;padding:9px;font-size:14px}
+.placeResults{max-height:225px;overflow:auto;overflow-wrap:anywhere;font-size:14px}
+.placeResults:not(:empty){padding:8px 0}
+.placeResults button{display:block;width:100%;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px;margin:3px 0;white-space:normal}
+.placeResults button:is(:hover,:focus-visible){background:var(--soft);color:var(--ink)}
+.osmDot.place{background:#db531c;box-shadow:0 0 0 7px #db531c33}
+.osmDot.place span{max-width:190px;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:460px){#tracker form.placeSearch,#osmPanel form.placeSearch{grid-template-columns:1fr 1fr}.placeSearch input{grid-column:1/-1;font-size:16px}}
 
 </style></head><body>
 <svg class="watermark" aria-hidden="true" focusable="false" width="100%" height="100%">
@@ -452,6 +461,8 @@ Fictional drills only. No ambulance is dispatched and no public signals are chan
 <div class="row"><h2>OpenStreetMap</h2><span class="tag">GPS only &middot; No simulated positions</span></div>
 <p class="osmNote">My location stays on this device unless you separately enable driver sharing in Account. OpenStreetMap receives tile requests for the visible area.</p>
 <div class="row"><button id="locateOSM">My location</button><button id="jaipurOSM" class="secondary">Jaipur</button><select id="osmFocus" aria-label="Follow a live position"><option value="">Explore map</option></select></div>
+<form class="placeSearch" role="search" id="placeForm"><input id="placeQuery" type="search" autocomplete="off" maxlength="160" placeholder="Place, hospital, road or lat, lon" aria-label="Place, hospital, road or lat, lon" enterkeyhint="search" required><button type="submit">Search</button><button type="button" class="secondary" id="placeClear">Clear</button></form><div class="placeResults" id="placeResults" aria-live="polite"></div>
+<small>Place names are sent to Photon. Use public locations only. Add the city for better results.</small>
 <div id="osmCanvas" tabindex="0" aria-label="OpenStreetMap. Drag or use arrow keys to pan. Use plus and minus to zoom.">
 <div id="osmTiles"></div><div id="osmMarkers"></div>
 <div class="osmZoom"><button id="osmPlus" aria-label="Zoom in">+</button><button id="osmMinus" aria-label="Zoom out">&minus;</button></div>
@@ -461,6 +472,7 @@ Fictional drills only. No ambulance is dispatched and no public signals are chan
 </section>
 <div id="layout">
 <section id="tracker" hidden><div class="row"><h2 id="journeyHeading">Journey map</h2><b class="tag">Simulated route</b></div><label id="tripPicker">Follow trip<select id="follow"></select></label>
+<form class="placeSearch" role="search" id="modelForm"><input id="modelQuery" type="search" autocomplete="off" maxlength="160" placeholder="Training junction or hospital" aria-label="Training junction or hospital" enterkeyhint="search" required><button type="submit">Search</button><button type="button" class="secondary" id="modelClear">Clear</button></form><div class="placeResults" id="modelResults" aria-live="polite"></div>
 <div id="routeBrief" hidden></div><div id="mapModes" hidden><button id="streets" aria-pressed="true">Street map</button><button id="schematic" aria-pressed="false">Diagram</button></div>
 <div id="mapStatus" role="status"></div>
 <div id="streetHost" hidden></div>
@@ -762,7 +774,7 @@ function syncStreetMap(){
  frame.title='Jaipur training route on a street map'
  frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox')
  frame.referrerPolicy='no-referrer'
- frame.src='./map.html?v=jaipur-2'+(document.body.dataset.theme==='dark'?'#dark':'')
+ frame.src='./map.html?v=search-1'+(document.body.dataset.theme==='dark'?'#dark':'')
  streetMode(false,'Loading street map...')
  byId('streetHost').append(frame)
  streetTimer=setTimeout(unavailable,18000)
@@ -832,6 +844,7 @@ function marker(){
  byId('progress').textContent=Math.round(100*ratio)+'% · '+(routeModel.total*(1-ratio)).toFixed(1)+' km left'+(ratio===.98?' · Waiting for driver':'')
 }
 function drawMap(){
+ resetModelSearch()
  selectedTrip=tracked.find(c=>c.id===byId('follow').value)||tracked[0]
  if(!selectedTrip)return
  const c=selectedTrip
@@ -859,6 +872,41 @@ function drawMap(){
  byId('zoom').disabled=!routeModel
  syncStreetMap()
  marker()
+}
+function resetModelSearch(){
+ byId('modelQuery').value=byId('modelResults').textContent=''
+ byId('modelMap')?.querySelector?.('#modelPin')?.remove()
+ streetPost({type:'clearPin'})
+}
+function installModelSearch(){
+byId('modelClear').onclick=resetModelSearch
+byId('modelQuery').oninput=()=>{if(!byId('modelQuery').value)resetModelSearch()}
+byId('modelForm').onsubmit=e=>{
+ e.preventDefault()
+ const term=byId('modelQuery').value.trim().toLowerCase()
+ const list=byId('modelResults')
+ list.textContent=''
+ if(!term||!selectedTrip)return
+ let count=0
+ for(const [i,name] of [...roadNames,...destinations].entries()){
+  if(!name.toLowerCase().includes(term))continue
+  const point=i<nodes.length?nodes[i]:ends[i-nodes.length]
+  const button=document.createElement('button')
+  button.type='button'
+  button.textContent=name
+  button.onclick=()=>{
+   if(following)byId('zoom').onclick()
+   resetModelSearch()
+   list.textContent='Training location: '+name
+   const [x,y]=projectPoint(point)
+   byId('modelMap')?.insertAdjacentHTML?.('beforeend','<circle id="modelPin" pointer-events="none" cx="'+x+'" cy="'+y+'" r="21" fill="none" stroke="#db531c" stroke-width="6"/>')
+   streetPost({type:'modelPin',point:lngLat(point)})
+  }
+  list.append(button)
+  count++
+ }
+ if(!count)list.textContent='No training location found. Use Live OSM map for public addresses.'
+}
 }
 function inspectStop(event){
  const node=event.target.closest('[data-stop]')
@@ -888,7 +936,7 @@ function updateMap(s){
  lastMap=signature
  byId('tracker').hidden=!tracked.length
  if(typeof clearInterval==='function')clearInterval(ticker)
- if(!tracked.length){following=false;byId("zoom").textContent="Follow vehicle";stopStreetMap();selectedTrip=routeModel=null;byId('diagram').innerHTML=byId('follow').innerHTML='';byId('progress').textContent=byId('roadHint').textContent='';return}
+ if(!tracked.length){resetModelSearch();following=false;byId("zoom").textContent="Follow vehicle";stopStreetMap();selectedTrip=routeModel=null;byId('diagram').innerHTML=byId('follow').innerHTML='';byId('progress').textContent=byId('roadHint').textContent='';return}
  conditionsById=[]
  for(const r of s.roads)conditionsById[r.id]=r
  const pick=byId('follow')
@@ -1901,6 +1949,79 @@ const liveOSM=(()=>{
  const project=(lat,lon)=>[(lon+180)/360,(1-Math.asinh(Math.tan(clamp(lat,-85.05112878,85.05112878)*Math.PI/180))/Math.PI)/2]
  const jaipur=()=>project(26.91,75.8)
  let centre=jaipur(),zoom=12,active=false,local=null,shared=[],tracking=null,timer,serial=0,pinch=0
+ let place=null,request=null
+ const query=byId('placeQuery'),results=byId('placeResults')
+ function clearPlace(){
+  request?.abort()
+  request=null
+  place=null
+  query.value=results.textContent=''
+  if(active)paint()
+ }
+ function choosePlace(point){
+  if(!active)return
+  place=point
+  focus.value=''
+  centre=project(point.lat,point.lon)
+  zoom=16
+  results.textContent='Pinned: '+point.label
+  query.blur?.()
+  canvas.scrollIntoView?.({block:'nearest'})
+  paint()
+ }
+ byId('placeClear').onclick=clearPlace
+ query.oninput=()=>{
+  request?.abort()
+  request=null
+  results.textContent=''
+  if(!query.value)clearPlace()
+ }
+ byId('placeForm').onsubmit=async e=>{
+  e.preventDefault()
+  if(!active)return
+  request?.abort()
+  request=null
+  const term=query.value.trim()
+  const coords=term.match(/^([+-]?\d{1,3}(?:\.\d+)?)\s*,\s*([+-]?\d{1,3}(?:\.\d+)?)$/)
+  if(coords){
+   const lat=Number(coords[1]),lon=Number(coords[2])
+   if(Math.abs(lat)>85.05112878||Math.abs(lon)>180){results.textContent='Coordinates outside map range.';return}
+   choosePlace({lat,lon,label:lat+', '+lon})
+   return
+  }
+  if(term.length<2||/^[+.,\s0-9-]+$/.test(term)){results.textContent='Enter a place name or coordinates like 26.91, 75.80.';return}
+  const controller=request=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),10000)
+  results.textContent='Searching OpenStreetMap?'
+  try{
+   const params=new URLSearchParams({q:term,limit:'6',lat:'26.91',lon:'75.80'})
+   const res=await fetch('https://photon.komoot.io/api/?'+params,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'})
+   if(!res.ok)throw Error()
+   const data=await res.json()
+   if(!active||request!==controller)return
+   results.textContent=''
+   let count=0
+   for(const feature of data.features.slice(0,6)){
+    if(feature?.geometry?.type!=='Point')continue
+    const [lon,lat]=feature.geometry.coordinates
+    if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>85.05112878||Math.abs(lon)>180)continue
+    const p=feature.properties||{}
+    const label=[...new Set([p.name,[p.housenumber,p.street].filter(Boolean).join(' '),p.district,p.city,p.state,p.country].filter(Boolean))].join(', ')||lat+', '+lon
+    const b=document.createElement('button')
+    b.type='button'
+    b.textContent=label
+    b.onclick=()=>choosePlace({lat,lon,label})
+    results.append(b)
+    count++
+   }
+   if(!count)results.textContent='No places found. Try a landmark or add the city.'
+  }catch{
+   if(request===controller)results.textContent='Place search unavailable. Retry later or enter latitude, longitude.'
+  }finally{
+   clearTimeout(timer)
+   if(request===controller)request=null
+  }
+ }
  const world=()=>256*2**zoom
  const valid=p=>Number.isFinite(p.lat)&&Math.abs(p.lat)<=90&&Number.isFinite(p.lon)&&Math.abs(p.lon)<=180&&Number.isFinite(p.accuracy)&&p.accuracy>=0&&Math.abs(Date.now()-p.time)<30000
  const positions=()=>[...(local?[local]:[]),...shared].filter(valid)
@@ -1934,11 +2055,12 @@ const liveOSM=(()=>{
   for(const [id,img] of tiles)if(!visible.has(id)){img.remove();tiles.delete(id)}
   const marks=byId('osmMarkers')
   marks.replaceChildren()
-  for(const p of positions()){
+  for(const p of [...positions(),...(place?[place]:[])]){
    const [x,y]=project(p.lat,p.lon)
    const dot=document.createElement('div'),label=document.createElement('span')
    label.textContent=p.label+' · ±'+Math.ceil(p.accuracy)+' m'
    dot.className=p.id==='me'?'osmDot':'osmDot driver'
+   if(p===place){dot.className='osmDot place';label.textContent=p.label.split(',')[0].slice(0,32)}
    dot.style.left=Math.round((x+Math.round(centre[0]-x))*size-left)+'px'
    dot.style.top=Math.round(y*size-top)+'px'
    dot.append(label)
@@ -1976,6 +2098,7 @@ const liveOSM=(()=>{
  function close(){
   if(!active)return
   active=false
+  clearPlace()
   stop()
   clearInterval(timer)
   pointers.clear()
@@ -2012,7 +2135,7 @@ const liveOSM=(()=>{
    const point={id:'me',label:'You',lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy,time:p.timestamp}
    if(!valid(point))return
    local=point
-   if(first){
+   if(first&&!place){
     first=false
     zoom=point.accuracy>500?13:16
     refresh()
@@ -2148,4 +2271,4 @@ board.onclick=e=>{
  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
 
-setupGoogle()</script></body></html>
+installModelSearch();setupGoogle()</script></body></html>
