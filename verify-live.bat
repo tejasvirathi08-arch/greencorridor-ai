@@ -6,5 +6,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-start "" "https://greencorridor-ai.netlify.app/"
+start "" "https://greencorridor-ai.vercel.app/"
 pause

@@ -75,21 +75,24 @@ for(const name of ['AndroidManifest.xml','resources.arsc']){
 }
 const manifest=entries['AndroidManifest.xml'].toString('utf16le')
 assert.ok(manifest.includes('android.permission.INTERNET'))
-assert.ok(manifest.includes('1.3'))
-assert.equal(manifest.split('android.permission.').length,2)
+assert.ok(manifest.includes('1.7'))
+assert.equal(manifest.split('android.permission.').length,4)
+for(const permission of ['ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION'])assert(manifest.includes('android.permission.'+permission))
+for(const name of ['onGeolocationPermissionsShowPrompt','requestPermissions','https://greencorridor-ai.vercel.app'])assert(dex.includes(Buffer.from(name)))
+assert.equal(dex.readUInt32LE(96),2)
 assert.ok(entries['res/xml/network_security_config.xml'].includes(Buffer.from('127.0.0.1','utf16le')))
 assert.ok(dex.includes(Buffer.from('setWebViewClient')))
 assert.ok(dex.includes(Buffer.from('onBackPressed')))
 for(const name of ['index.html','mobile.css','mobile.js'])assert.deepEqual(entries['assets/'+name],readFileSync(new URL('web/'+name,import.meta.url)))
 const startup=entries['assets/index.html'].toString()
-assert.match(startup,/http-equiv="refresh" content="0;url=https:\/\/greencorridor-ai\.netlify\.app\/#app-login"/)
+assert.match(startup,/http-equiv="refresh" content="0;url=https:\/\/greencorridor-ai\.vercel\.app\/#app-login"/)
 assert.doesNotMatch(startup,/mobile\.js|Offline roles|Rehearsal|Open online workspace/)
 const storage=new Map()
 const ctx={location:{assign(url){this.href=url}},document:{body:{},getElementById:()=>({}),addEventListener(){}},window:{scrollTo(){}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},setTimeout(){},clearTimeout(){},setInterval(){},assert}
 const scripts=['network.js','mobile.js'].map(n=>entries['assets/'+n].toString()).join('\n')
 vm.runInNewContext(scripts+`
 assert.match(app.innerHTML,/Offline roles/)
-act("online");assert.equal(location.href,"https://greencorridor-ai.netlify.app/")
+act("online");assert.equal(location.href,"https://greencorridor-ai.vercel.app/")
 act("connect3010");assert.equal(location.href,"http://127.0.0.1:3010/hub/#android")
 act("connect3001");assert.equal(location.href,"http://127.0.0.1:3001/hub/#android")
 for(let i=0;i<6;i++){act('role'+i);assert.match(app.innerHTML,new RegExp(roles[i][0]))}

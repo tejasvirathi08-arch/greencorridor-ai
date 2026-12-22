@@ -1,0 +1,17 @@
+#openOSM{margin:0 0 14px}
+#openOSM[hidden],#osmPanel[hidden],body:not([data-tab=home]) #openOSM{display:none!important}
+#osmPanel{padding:clamp(10px,2vw,22px);margin:0 0 18px}
+#osmPanel h2{margin:0}
+.osmNote,#osmStatus,#osmError{font-size:14px}
+#osmError:empty{display:none}
+#osmFocus{flex:1 1 165px;min-width:0;width:auto;margin:0}
+#osmCanvas{position:relative;overflow:hidden;isolation:isolate;height:clamp(320px,58vh,680px);background:#e4e8df;touch-action:none;cursor:grab;border:1px solid var(--line);border-radius:16px;margin:12px 0;user-select:none}
+#osmCanvas:active{cursor:grabbing}
+#osmTiles,#osmMarkers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#osmTiles img{position:absolute;width:256px;height:256px;max-width:none;border-radius:0}
+.osmZoom{position:absolute;top:12px;right:12px;display:grid;gap:4px}
+.osmZoom button{width:44px;height:44px;padding:0;background:#fff;color:#203a29;border:1px solid #ccc;font-size:22px;box-shadow:0 1px 6px #0002}
+#osmCanvas .osmCredit{position:absolute;bottom:0;right:0;background:#fffffff5;color:#114a43;padding:4px 7px;font:12px system-ui;text-decoration:underline}
+.osmDot{position:absolute;transform:translate(-50%,-50%);width:21px;height:21px;background:#1265c6;border:3px solid white;box-shadow:0 0 0 8px #1265c62e,0 2px 5px #0004;border-radius:50%;box-sizing:border-box}
+.osmDot.driver{background:#087548;box-shadow:0 0 0 8px #0875482e,0 2px 5px #0004}
+.osmDot span{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);background:#fff;color:#153d35;font:600 12px system-ui;border-radius:7px;padding:5px 8px;white-space:nowrap;box-shadow:0 1px 6px #0003}

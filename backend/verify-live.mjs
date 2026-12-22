@@ -14,6 +14,7 @@ try {
   if(!mapResponse.ok||normalize(await mapResponse.text())!==expectedMap)throw Error('Street map does not match the latest local file.')
   console.log('Verified Jaipur street map with Junctions and Fit route controls.')
   const live = normalize(await response.text())
+  if(!live.includes('id="openOSM"'))throw Error('Live OSM update is missing from this deployment.')
   const expected = normalize(local)
   const hud = /<script\s+async\s+src=(["'])\/\.netlify\/scripts\/hud(?:\?[^"'<>\s]*)?\1(?:\s+data-(?:nf-variant|netlify-site-id|app-host|account-tier)=(?:"[^"<>]*"|'[^'<>]*'))+\s*><\/script>/i
   const hudTag = live.match(hud)?.[0]

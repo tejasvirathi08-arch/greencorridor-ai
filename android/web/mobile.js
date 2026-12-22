@@ -97,7 +97,7 @@ function submit(id,b){
  render();window.scrollTo(0,0)
 }
 function act(a){
- if(a==='online'){location.assign('https://greencorridor-ai.netlify.app/');return}
+ if(a==='online'){location.assign('https://greencorridor-ai.vercel.app/');return}
  if(a==='connect3010'||a==='connect3001'){
   location.assign('http://127.0.0.1:'+a.slice(7)+'/hub/#android')
   return

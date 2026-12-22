@@ -40,6 +40,7 @@ function setTheme(){
 }
 function activate(next,top=true){
  tab=next
+ if(next!=='home')liveOSM.close()
  if(!document.body)return
  document.body.dataset.tab=tab
  if(tab==='alerts'){unread=false;byId('bell').classList.remove('unread')}

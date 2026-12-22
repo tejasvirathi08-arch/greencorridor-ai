@@ -109,6 +109,7 @@ function stopGPS(){
 }
 let fixTimeout
 function syncGPS(s){
+ liveOSM.sync(s)
  if(typeof clearTimeout==='function')clearTimeout(fixTimeout)
  if(s.fixes?.length){
   fixTimeout=setTimeout(()=>{
@@ -145,10 +146,11 @@ byId('gps').onclick=()=>{
    await rpc('gps',{id:tripId,lat,lon,accuracy})
    if(version===watchVersion)byId('fix').textContent='Shared at '+new Date().toLocaleTimeString()+' ±'+Math.ceil(accuracy)+' m'
   }catch{if(version===watchVersion){stopGPS();notice.textContent='GPS sharing failed. Check workspace setup.'}}
- },()=>{if(version===watchVersion){stopGPS();notice.textContent='Location unavailable. Check browser permissions.'}},{enableHighAccuracy:true,timeout:20000,maximumAge:5000})
+ },()=>{if(version===watchVersion){stopGPS();notice.textContent='Allow location in Android or browser settings, then tap Start GPS sharing again.'}},{enableHighAccuracy:true,timeout:20000,maximumAge:5000})
 }
 document.addEventListener?.('visibilitychange',()=>{if(document.hidden)stopGPS()})
 function resetFeatures(){
+ liveOSM.sync({})
  if(typeof clearTimeout==='function')clearTimeout(fixTimeout)
  cancelVerification?.()
  stopGPS()

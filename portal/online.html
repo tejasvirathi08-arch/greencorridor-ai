@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; worker-src 'self'; frame-src 'self'; connect-src PROJECT_URL SOCKET_URL; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://tile.openstreetmap.org; worker-src 'self'; frame-src 'self'; connect-src PROJECT_URL SOCKET_URL; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="google-site-verification" content="_z267X1o0xPlvN1OiXmuKhw_a2YJOTlkU3q6k0vlyaw" />
 <title>GreenCorridor AI | Jaipur Ambulance Dispatch Training</title>
 <meta name="description" content="Practice ambulance dispatch, traffic coordination and hospital handover in a shared Jaipur training simulation. For fictional exercises only.">
@@ -99,8 +99,20 @@ Fictional drills only. No ambulance is dispatched and no public signals are chan
 <div id="loading" hidden aria-label="Loading"><div></div><div></div><div></div></div>
 <div id="workspace" hidden>
 <div class="titleRow"><h1 id="roleTitle"></h1><span id="connection"></span><button hidden id="previewRoute" class="secondary">Preview Jaipur map</button></div>
+<button id="openOSM" aria-expanded="false" aria-controls="osmPanel" hidden>Live OSM map</button>
+<section id="osmPanel" hidden>
+<div class="row"><h2>OpenStreetMap</h2><span class="tag">GPS only &middot; No simulated positions</span></div>
+<p class="osmNote">My location stays on this device unless you separately enable driver sharing in Account. OpenStreetMap receives tile requests for the visible area.</p>
+<div class="row"><button id="locateOSM">My location</button><button id="jaipurOSM" class="secondary">Jaipur</button><select id="osmFocus" aria-label="Follow a live position"><option value="">Explore map</option></select></div>
+<div id="osmCanvas" tabindex="0" aria-label="OpenStreetMap. Drag or use arrow keys to pan. Use plus and minus to zoom.">
+<div id="osmTiles"></div><div id="osmMarkers"></div>
+<div class="osmZoom"><button id="osmPlus" aria-label="Zoom in">+</button><button id="osmMinus" aria-label="Zoom out">&minus;</button></div>
+<a class="osmCredit" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>
+</div>
+<p id="osmError" role="alert"></p><output id="osmStatus" aria-live="polite"></output>
+</section>
 <div id="layout">
-<section id="tracker" hidden><div class="row"><h2 id="journeyHeading">Journey map</h2><b class="tag">Simulated · No GPS</b></div><label id="tripPicker">Follow trip<select id="follow"></select></label>
+<section id="tracker" hidden><div class="row"><h2 id="journeyHeading">Journey map</h2><b class="tag">Simulated route</b></div><label id="tripPicker">Follow trip<select id="follow"></select></label>
 <div id="routeBrief" hidden></div><div id="mapModes" hidden><button id="streets" aria-pressed="true">Street map</button><button id="schematic" aria-pressed="false">Diagram</button></div>
 <div id="mapStatus" role="status"></div>
 <div id="streetHost" hidden></div>
