@@ -35,7 +35,7 @@ In Supabase Settings → API Keys copy the **publishable** key starting with sb_
 
 ## 3. Host just the online folder
 
-Inspect dist/online. It should contain only index.html and map.html. Keep both together at the site root. Deploy that folder to a trusted HTTPS static host, for example [Netlify Drop](https://app.netlify.com/drop). Do not upload the project root, dist itself, .env.local, the submission ZIP or any database. Do not allow the host to rewrite or inject scripts. The page checks its script hash. Keep control of the hosting account.
+Inspect dist/online. It should contain only index.html, map.html and push.js. Keep all three together at the site root. Deploy that folder to a trusted HTTPS static host, for example [Netlify Drop](https://app.netlify.com/drop). Do not upload the project root, dist itself, .env.local, the submission ZIP or any database. Do not allow the host to rewrite or inject scripts. The page checks its script hash. Keep control of the hosting account.
 
 Open the HTTPS link. In Supabase Authentication → URL Configuration set the Site URL to that exact HTTPS site for a dedicated project. If the project has other apps, coordinate redirect settings with its owner first. Use a different browser tab for each account. Sessions are held in memory, so a reload requires sign-in. Only share the URL with participants. The Supabase server checks role permissions even if someone knows the link.
 

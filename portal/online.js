@@ -37,6 +37,7 @@ function session(auth){
  expires=Date.now()+auth.expires_in*1000
 }
 function clear(){
+ resetFeatures()
  generation++
  activeRole=''
  unread=false
@@ -114,7 +115,20 @@ byId('auth').onsubmit=e=>{
  },false,signup?'Creating account...':'Signing in...')
 }
 async function enterWorkspace(auth,address,turn){
+  const verified=auth.user?.factors?.find(f=>f.status==='verified'&&f.factor_type==='totp')
+  if(verified){
+   const result=await verifyTOTP(auth.access_token,verified.id)
+   if(!result||turn!==generation){
+    post('/auth/v1/logout?scope=local',{},auth.access_token).catch(()=>{})
+    notice.textContent='Verification cancelled. Sign in again.'
+    return
+   }
+   auth={...auth,...result,user:result.user||auth.user}
+  }
   session(auth)
+  factorId=verified?.id||''
+  showFactor()
+  showPortrait(auth.user?.user_metadata?.gc_photo)
   byId('displayName').value=savedName=String(auth.user?.user_metadata?.display_name||auth.user?.user_metadata?.full_name||'').slice(0,60)
   email=auth.user?.email||address
   closeDesktopLogin()
@@ -225,7 +239,7 @@ function activityReport(s){
  const summary='<p>Latest '+s.events.length+' actions (up to 50) - '+participants+' participants</p>'
  const table=rows?'<table><thead><tr><th>Action</th><th>Count</th></tr></thead><tbody>'+rows+'</tbody></table>':'No activity yet.'
  const log=s.events.map(e=>'<p>'+new Date(e.stamp).toLocaleString()+' &middot; '+esc(actors.get(e.actor)||'Former member')+' &middot; '+esc(e.event)+' &middot; '+esc(e.target)+'</p>').join('')
- return panel('Activity report',summary+table)+(log?'<details><summary>Latest actions</summary>'+log+'</details>':'')
+ return panel('Activity report',summary+table+'<div class="row"><button type="button" data-report="pdf">Download PDF</button><button type="button" data-report="xlsx">Download Excel</button></div>')+(log?'<details><summary>Latest actions</summary>'+log+'</details>':'')
 }
 function showAccountStatus(role){
  byId('sync').textContent=(savedName?savedName+' | ':'')+email+' · '+role+' · updated '+new Date().toLocaleTimeString()
@@ -233,11 +247,12 @@ function showAccountStatus(role){
 async function load(turn,op='state'){
  const state=await rpc(op)
  if(turn!==generation)return
+ syncGPS(state)
  showAccountStatus(state.role)
  const snapshot=JSON.stringify(state)
  if(snapshot===lastState)return
  shell(state.role)
- const html=view(state)
+ const html=view(state)+gpsReport(state)
  showAlerts(state)
  updateMap(state)
  if(last!==html){
@@ -340,7 +355,7 @@ async function setupGoogle(){
   return
  }
  if(!verifier){
-  showGoogleError('The browser session is missing or expired. Start at https://greencorridor-ai.netlify.app/ and finish in the same tab with site storage enabled.')
+  showGoogleError('The browser session is missing or expired. Start at '+location.origin+'/ and finish in the same tab with site storage enabled.')
   return
  }
  await perform(async turn=>{

@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; connect-src PROJECT_URL SOCKET_URL; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; worker-src 'self'; frame-src 'self'; connect-src PROJECT_URL SOCKET_URL; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="google-site-verification" content="_z267X1o0xPlvN1OiXmuKhw_a2YJOTlkU3q6k0vlyaw" />
 <title>GreenCorridor AI | Jaipur Ambulance Dispatch Training</title>
 <meta name="description" content="Practice ambulance dispatch, traffic coordination and hospital handover in a shared Jaipur training simulation. For fictional exercises only.">
 <style>
+#portrait[hidden],#gpsControls[hidden],#verifyDialog:not([open]){display:none!important}#verifyDialog::backdrop{background:#052b35aa}#verifyDialog button{margin-top:12px}#account details{margin:16px 0}#account summary{cursor:pointer;font-weight:700}#photo{max-width:100%}#account label{min-width:0}#fix{display:block}
 *{box-sizing:border-box}body{max-width:1050px;margin:auto;padding:20px;background:#eff4ee;color:#123f35;font:16px/1.5 system-ui}
 header{background:#103c35;color:white;padding:26px;border-radius:20px}header small{color:#f4cf86;letter-spacing:.13em}
 h1,h2,h3,p{margin:5px 0 12px}h1{font-size:clamp(28px,5vw,40px)}h2{font-size:21px}
@@ -76,6 +77,7 @@ Fictional drills only. No ambulance is dispatched and no public signals are chan
 <rect x="148" y="31" width="48" height="48" rx="12" fill="#153d35"/><path stroke="white" stroke-width="8" d="M172 42v26M159 55h26"/>
 <g transform="translate(260 122)"><rect width="82" height="47" rx="10" fill="#fff" stroke="#163f36" stroke-width="4"/><path stroke="#08705a" stroke-width="7" d="M21 10v26M8 23h26"/><path fill="#163f36" d="M48 8h21v18H48z"/><circle cx="18" cy="48" r="9"/><circle cx="65" cy="48" r="9"/></g></svg></div>
 <div class="features"><div><b>01 · Request</b>Citizens submit a fictional case and dispatchers assign a driver.</div><div><b>02 · Coordinate</b>Drivers, traffic control and command follow a simulated route as roads change.</div><div><b>03 · Review</b>Confirm hospital receipt, rate the exercise and review activity with an administrator.</div></div></div>
+<dialog id="verifyDialog" style="max-width:min(92vw,400px);border:0;border-radius:16px"><h2>Authenticator verification</h2><p id="factorHelp" style="overflow-wrap:anywhere"></p><label>Six-digit code<input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><p id="factorError" role="alert"></p><button id="verifyFactor">Verify</button> <button class="secondary" id="cancelFactor">Cancel</button></dialog>
 <section id="login"><div class="app-brand"><span aria-hidden="true" class="emblem"></span><h1>GreenCorridor AI</h1></div><h2 id="loginTitle">Join your training group</h2>
 <button hidden type="button" id="googleLogin">Continue with Google</button>
 <div hidden id="googleBrowser">For Google sign-in, open greencorridor-ai.netlify.app in Chrome. Your session will stay in Chrome.</div>
@@ -107,6 +109,13 @@ Fictional drills only. No ambulance is dispatched and no public signals are chan
 </div>
 <div id="updates" hidden><section><div class="row"><h2 id="alertCount">Activity</h2><button class="secondary" id="sounds">Sound off</button></div><div id="inbox"></div></section></div>
 <section id="account"><h2>Account</h2><p id="sync"></p>
+<div class="row"><img hidden id="portrait" width="72" height="72" style="border-radius:50%" alt="Profile"><label>Profile picture<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="secondary" id="removePhoto">Remove picture</button></div>
+<details><summary>Security and notifications</summary>
+<p>Use a time-based authenticator app. Keep a secure backup before enabling.</p>
+<p id="featuresStatus">Checking server support...</p><button disabled id="factor">Enable two-factor login</button>
+<p>Receive generic training updates on this browser, including when the tab is closed. Disable before leaving a shared device.</p>
+<button disabled id="subscribe">Enable push</button> <button disabled class="secondary" id="unsubscribe">Disable push</button></details>
+<div id="gpsControls" hidden><p>Share this device's location with command and admins during an accepted training trip. Stops when hidden. Last fix expires after 30 seconds.</p><button id="gps">Start GPS sharing</button><output id="fix"></output></div>
 <form id="profile"><label>Display name<input id="displayName" maxlength="60" autocomplete="nickname" required></label><button>Save name</button></form>
 <p id="profileStatus" role="status"></p><div class="row"><button id="refresh" class="secondary">Refresh</button><button id="exit">Sign out</button></div></section>
 <nav id="nav" aria-label="Workspace"></nav>

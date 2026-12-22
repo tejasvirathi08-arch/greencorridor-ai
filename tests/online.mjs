@@ -86,7 +86,11 @@ assert.deepEqual([...vm.runInContext('pointAt(route,0)',ctx)],[26.85,75.797])
 assert.deepEqual([...vm.runInContext('pointAt(route,1)',ctx)],[26.913,75.813])
 assert.equal(vm.runInContext("modelRatio({stage:'corridor',corridor_at:'2026-01-01T00:00:00Z'},Date.parse('2026-01-01T00:01:00Z'))",ctx),.98)
 const sql=readFileSync('backend/online.sql','utf8')
-assert.equal((sql.match(/enable row level security/g)||[]).length,5)
+for(const name of ['members','cases','facilities','roads','log','fixes','push','push_config']){
+ assert(sql.includes('alter table public.gc_'+name+' enable row level security;'))
+}
+assert(sql.includes("auth.jwt()->>'aal'"))
+assert(sql.includes("driver_id=me")&&sql.includes("interval '30 seconds'"))
 assert.match(sql,/security definer set search_path = ''/)
 console.log('Online build, simulated login, polling, six role views, route and sign-out checks passed')
 let redirect,cleaned,enabled=false
