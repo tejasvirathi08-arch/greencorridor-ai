@@ -2,12 +2,19 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import {readFileSync} from 'node:fs'
 import '../backend/build-resilience.mjs'
-const board={querySelector:()=>({focus(){}})}
+let choosePreset
+const board={addEventListener:(event,fn)=>choosePreset=fn,querySelector:()=>({focus(){}})}
 const ctx=vm.createContext({document:{getElementById:()=>board}})
 const run=code=>vm.runInContext(code,ctx)
 run(readFileSync('dist/Jaipur-Resilience-Lab.html','utf8').split('<script>')[1].split('</script>')[0])
 assert.match(board.innerHTML,/10.5 min mean · 195 impact points/)
 assert.match(board.innerHTML,/13.0 min mean · 140 impact points/)
+assert.match(board.innerHTML,/Jaipur-comparison.csv/)
+assert.match(decodeURIComponent(board.innerHTML.split('charset=utf-8,')[1].split('"')[0]),/Selected scenario,3,3,13.0,140/)
+choosePreset({target:{dataset:{preset:'3'}}})
+assert.equal(run('labSettings.fault'),4)
+choosePreset({target:{dataset:{preset:'2'}}})
+assert.equal(run('labSettings.fault'),0)
 const change=(lab,value)=>board.onchange({target:{dataset:{lab},value}})
 for(let fault=0;fault<=6;fault++){
  change('fault',fault)

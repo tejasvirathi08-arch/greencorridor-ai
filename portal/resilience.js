@@ -102,6 +102,15 @@ function labMap(run,roads){
  gates.map((v,i)=>'<text x="'+point(v)[0]+'" y="'+(point(v)[1]+22)+'" fill="white" font-size="10" text-anchor="middle">'+labNames[i]+'</text>').join('')+'</svg>'
 }
 const labSettings={traffic:1,hour:9,source:0,fault:0,policy:1,wait0:8,wait1:9,wait2:4,exclude:0}
+const labPresets=[['Normal traffic',1,0,0],['Heavy traffic',3,0,0],['Reduce disruption',1,0,1],['GPS failure',1,4,1],['Road diversion',1,1,1]]
+board.addEventListener?.('click',e=>{
+ const preset=labPresets[e.target.dataset?.preset]
+ if(!preset)return
+ const [,traffic,fault,policy]=preset
+ Object.assign(labSettings,{traffic,fault,policy})
+ byId('resilience').outerHTML=labPanel(lastState?JSON.parse(lastState):null)
+ byId('resilience').querySelector('[data-preset="'+e.target.dataset.preset+'"]').focus({preventScroll:true})
+})
 function labPanel(s){
  const settings=labSettings
  function choose(key,label,items){
@@ -137,8 +146,20 @@ function labPanel(s){
    '<h3>'+labNames[r.i]+' · '+minutes(r.total)+' min</h3><p>'+minutes(r.time)+' min to door + '+waits[r.i]+' min wait</p><p>'+r.path.map(v=>roadNames[v]).join(' → ')+'</p><small>'+Math.round(r.hold)+' s conflict delay · '+r.impact+' impact points'+(diff===null?'':' · '+(diff>0?'+':'')+diff+' s vs baseline')+'</small>':
    '<p>Unserved · check access, assigned destination and available beds.</p>')+'</article>'
  }).join('')
- return '<div id="resilience">'+panel('Jaipur resilience lab',
+ function totals(rows){
+  const routed=rows.filter(r=>r.path)
+  return [routed.length,rows.length,routed.length?minutes(routed.reduce((sum,r)=>sum+r.total,0)/routed.length):'',routed.reduce((sum,r)=>sum+r.impact,0)]
+ }
+ const before=totals(baseline),after=totals(run)
+ const same=run.length>0&&run.every((r,i)=>!!r.path===!!baseline[i].path)&&after[0]>0
+ const csv=[['Simulated policy','Routed','Calls','Mean minutes','Impact points'],['Fastest before incident',...before],['Selected scenario',...after],['Restored',...totals(restored)]].map(row=>row.join(',')).join('\r\n')
+ const cards=[['Baseline mean',before[2]?before[2]+' min':'N/A'],['Scenario mean',after[2]?after[2]+' min':'N/A'],['Impact points saved',same?before[3]-after[3]:'N/A'],['Calls routed',after[0]+' / '+after[1]]]
+ const compare='<div class="labCompare"><div class="labHead"><h3>Before &amp; after comparison</h3><a download="Jaipur-comparison.csv" href="data:text/csv;charset=utf-8,'+encodeURIComponent(csv)+'">Download comparison CSV</a></div><div class="labResults">'+cards.map(([label,value])=>'<div><span>'+label+'</span><strong>'+value+'</strong></div>').join('')+'</div>'
+ const presets='<div class="labPresets">'+labPresets.map(([name,t,f,p],i)=>'<button type="button" data-preset="'+i+'" aria-pressed="'+(settings.traffic===t&&fault===f&&settings.policy===p)+'">'+(i+1)+'. '+name+'</button>').join('')+'</div>'
+ return '<div id="resilience">'+panel('Jaipur 8-junction Corridor Lab',
  '<p>Fictional network · local what-if exercise only. Changes stay on this device.</p>'+
+ '<div class="labHead"><span>Simulation mode &middot; Practice only</span>Choose a scenario</div>'+presets+
+ '<div class="labSetup"><div><h3>Tonk Road &amp; JLN Marg</h3>'+labMap(run,roads)+'<small>First three calls in priority order &middot; mint, gold, blue. Red dots mark closures.</small></div><div><h3>Parameters &amp; fault testing</h3>'+
  (s?choose('source','Inputs',['Three practice calls','Workspace snapshot']):'')+
  choose('fault','Incident',['Normal','Gandhi Nagar closed','Central unavailable','Rambagh signal failure','GPS loss · 90 s pause','Network loss · 150 s pause','Fleet breakdown · 300 s pause'])+
  choose('traffic','Junction density (capped at 100)',['50%','100%','150%','200%'])+
@@ -146,11 +167,11 @@ function labPanel(s){
  choose('exclude','Facility missing the required service',['None',...labNames])+
  '<div class="waits">'+labNames.map((name,i)=>choose('wait'+i,name+' wait (min)',Array.from({length:61},(_,n)=>n))).join('')+'</div>'+
  '<p>Eligible beds · '+beds.map((b,i)=>labNames[i]+' '+b).join(' / ')+'</p>'+
- labMap(run,roads)+'<small>First three calls in priority order · mint, gold, blue. Red dots mark closures.</small>'+
+ '</div></div>'+compare+
  '<div aria-live="polite"><small>Fastest policy before incident</small><p>'+summary(baseline)+'</p><small>Selected scenario</small><p>'+summary(run)+'</p>'+
- (fault?'<small>After repair ? same policy, restarting all calls with the incident cleared</small><p>'+summary(restored)+'</p>':'')+'</div>'+
+ (fault?'<small>After repair &middot; same policy, restarting all calls with the incident cleared</small><p>'+summary(restored)+'</p>':'')+'</div></div>'+
  (results||'<p>No eligible calls. Try the practice set.</p>')+
- '<h3>Standby demand</h3><details'+(labError?' open':'')+'><summary>Load hourly counts (CSV)</summary><p>Paste aggregate data only. Use Jaipur local time, hours 0?23. Missing zones count as zero on reported dates. Include zero-count days. Data stays in memory until cleared or reloaded.</p><p>'+junctions.map((name,i)=>i+' '+name).join(' ? ')+'</p><label>Paste CSV and leave the field to apply<textarea style="width:100%" rows="4" data-lab="history" placeholder="date,hour,zone,count&#10;2026-01-01,9,0,12"></textarea></label><p role="alert">'+labError+'</p></details>'+
+ '<h3>Standby demand</h3><details'+(labError?' open':'')+'><summary>Load hourly counts (CSV)</summary><p>Paste aggregate data only. Use Jaipur local time, hours 0-23. Missing zones count as zero on reported dates. Include zero-count days. Data stays in memory until cleared or reloaded.</p><p>'+junctions.map((name,i)=>i+' '+name).join(' &middot; ')+'</p><label>Paste CSV and leave the field to apply<textarea style="width:100%" rows="4" data-lab="history" placeholder="date,hour,zone,count&#10;2026-01-01,9,0,12"></textarea></label><p role="alert">'+labError+'</p></details>'+
  (labHistory.length?choose('hour','Forecast hour',Array.from({length:24},(_,i)=>i+':00'))+
  '<label><input type="checkbox" data-lab="clearHistory"> Clear imported counts</label><p>'+labHistory.length+' rows loaded ? '+profile.days+' matching dates</p>'+
  (profile.days?'<p>Mean calls per hour ? '+profile.counts.map((n,i)=>junctions[i]+' '+n.toFixed(1)).join(' / ')+'</p>':''):'<p>Using '+(shared?'workspace receipts':'practice pickups')+'</p>')+

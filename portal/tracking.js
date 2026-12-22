@@ -26,6 +26,16 @@ function marker(){
  if(!selectedTrip||!routeModel)return
  const ratio=modelRatio(selectedTrip,Date.now())
  const position=pointAt(routeModel,ratio)
+ const brief=byId('routeBrief')
+ if(brief&&!brief.hidden){
+  let remaining=routeModel.total*ratio,i=0
+  while(i<routeModel.lengths.length-1&&remaining>=routeModel.lengths[i])remaining-=routeModel.lengths[i++]
+  const next=routeModel.points[i+1]
+  const name=roadNames[nodes.indexOf(next)]||destinations[selectedTrip.destination]
+  const metres=Math.round(1000*Math.max(0,routeModel.lengths[i]-remaining))
+  const label=metres>999?(metres/1000).toFixed(1)+' km':metres+' m'
+  brief.innerHTML=icon('route')+'<div><strong>'+label+'</strong>'+esc(name)+'</div><span>'+esc(selectedTrip.stage)+'</span><small>Simulated route &middot; '+esc(destinations[selectedTrip.destination])+'</small>'
+ }
  moveStreetVehicle(position)
  const [x,y]=projectPoint(position)
  byId('vehicle')?.setAttribute('transform','translate('+x+' '+y+')')
@@ -37,6 +47,8 @@ function drawMap(){
  if(!selectedTrip)return
  const c=selectedTrip
  routeModel=geometry(c,conditionsById)
+ const brief=byId('routeBrief')
+ if(brief)brief.hidden=!routeModel||activeRole!=='driver'
  const edges=[[0,9],[1,9],[2,9],[9,10],[10,11],[11,8],[10,5],[11,7],[9,3],[10,6]]
  for(let i=0;i<8;i++)edges.push([i,i+1])
  const line=(pts,color,width)=>'<polyline points="'+pts.map(p=>projectPoint(p).join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round"/>'

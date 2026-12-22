@@ -11,7 +11,7 @@ export function build(url,key){
  const shared=[read('catalog.mjs'),graph.slice(graph.indexOf('export const nodes'),graph.indexOf('export function conditions')),graph.slice(graph.indexOf('export function plan'),graph.indexOf('export function guidance'))].join('\n').replaceAll('export ','')
  const js=["'use strict'",'const project='+JSON.stringify(url)+', publicKey='+JSON.stringify(key),shared,read('../portal/interface.js'),read('../portal/hindi.js'),read('../portal/streets.js'),read('../portal/tracking.js'),read('../portal/alerts.js'),read('../portal/online.js'),read('../portal/resilience.js'),read('../portal/account.js'),read('../portal/features.js'),read('../portal/reports.js'),'setupGoogle()'].join('\n')
  const hash=createHash('sha256').update(js).digest('base64')
- return read('../portal/online.html').replace('PROJECT_URL',url).replace('SOCKET_URL',url.replace('https:','wss:')).replace('ONLINE_THEME',read('../portal/online.css')+'\n'+read('../portal/adaptive.css')+'\n'+read('../portal/desktop.css')+'\n'+read('../portal/android.css')).replace('SCRIPT_HASH',hash).replace('APP_SCRIPT',()=>js)
+ return read('../portal/online.html').replace('PROJECT_URL',url).replace('SOCKET_URL',url.replace('https:','wss:')).replace('ONLINE_THEME',read('../portal/online.css')+'\n'+read('../portal/adaptive.css')+'\n'+read('../portal/desktop.css')+'\n'+read('../portal/android.css')+'\n'+read('../portal/stitch.css')).replace('SCRIPT_HASH',hash).replace('APP_SCRIPT',()=>js)
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const rl=createInterface({input:process.stdin,output:process.stdout})

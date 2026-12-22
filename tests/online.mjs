@@ -64,6 +64,8 @@ for(const [stage,action] of Object.entries({assigned:'accepted',accepted:'corrid
 }
 state.role='traffic'
 assert.match(render(),/Apply change/)
+assert.match(render(),/data-track="exercise"/)
+assert.match(render(),/id="opsSearch"/)
 state.role='command'
 assert.match(render(),/Gandhi Nagar/)
 state.roads=[{id:3,mode:'Roadblock',density:0}]

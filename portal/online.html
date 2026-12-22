@@ -80,7 +80,7 @@ Fictional drills only. No ambulance is dispatched and no public signals are chan
 <dialog id="verifyDialog" style="max-width:min(92vw,400px);border:0;border-radius:16px"><h2>Authenticator verification</h2><p id="factorHelp" style="overflow-wrap:anywhere"></p><label>Six-digit code<input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><p id="factorError" role="alert"></p><button id="verifyFactor">Verify</button> <button class="secondary" id="cancelFactor">Cancel</button></dialog>
 <section id="login"><div class="app-brand"><span aria-hidden="true" class="emblem"></span><h1>GreenCorridor AI</h1></div><h2 id="loginTitle">Join your training group</h2>
 <button hidden type="button" id="googleLogin">Continue with Google</button>
-<div hidden id="googleBrowser">For Google sign-in, open greencorridor-ai.netlify.app in Chrome. Your session will stay in Chrome.</div>
+<div hidden id="googleBrowser">For Google sign-in, open greencorridor-ai.vercel.app in Chrome. Your session will stay in Chrome.</div>
 <form id="auth"><label>Email<input type="email" name="email" autocomplete="username" required></label>
 <label>Password<span class="pass"><input id="password" name="password" autocomplete="current-password" type="password" required><button id="reveal" type="button" aria-label="Show password">Show</button></span></label>
 <button value="login">Sign in</button><button class="secondary" value="signup">Create account</button></form>
@@ -101,7 +101,7 @@ Fictional drills only. No ambulance is dispatched and no public signals are chan
 <div class="titleRow"><h1 id="roleTitle"></h1><span id="connection"></span><button hidden id="previewRoute" class="secondary">Preview Jaipur map</button></div>
 <div id="layout">
 <section id="tracker" hidden><div class="row"><h2 id="journeyHeading">Journey map</h2><b class="tag">Simulated · No GPS</b></div><label id="tripPicker">Follow trip<select id="follow"></select></label>
-<div id="mapModes" hidden><button id="streets" aria-pressed="true">Street map</button><button id="schematic" aria-pressed="false">Diagram</button></div>
+<div id="routeBrief" hidden></div><div id="mapModes" hidden><button id="streets" aria-pressed="true">Street map</button><button id="schematic" aria-pressed="false">Diagram</button></div>
 <div id="mapStatus" role="status"></div>
 <div id="streetHost" hidden></div>
 <div id="diagram"></div><div class="row"><button id="zoom" class="secondary">Follow vehicle</button><span id="progress"></span></div><p id="roadHint">Select a junction to inspect conditions.</p></section>

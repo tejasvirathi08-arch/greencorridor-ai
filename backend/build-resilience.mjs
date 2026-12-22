@@ -14,7 +14,8 @@ label,small{font-size:.85rem;font-weight:600}small{color:#456365}
 article,details,[aria-live]{background:white;padding:1.1rem;border-radius:1rem;margin:1rem 0}
 article{border-left:5px solid #57e4bf}article:nth-of-type(2){border-color:#f7c873}article:nth-of-type(3){border-color:#9dbbff}
 article h3{margin:.4rem 0;color:#086653}p{margin:.35rem 0 1rem}summary{cursor:pointer;font-weight:700}svg{display:block}
-</style><header>GreenCorridor AI &nbsp; / &nbsp; Offline exercise</header><main id="board"></main>
+${read('../portal/stitch.css')}
+</style><body class="labPage"><header>GreenCorridor AI &nbsp; / &nbsp; Offline exercise</header><main id="board"></main>
 <script>
 'use strict'
 ${model}

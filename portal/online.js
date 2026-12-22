@@ -219,7 +219,9 @@ function view(s){
   main=queue
   extra=panel('Update capacity',form('capacity','Update beds',select('id','Hospital',destinations)+num('beds','Available beds',999)))+network
  }else if(role==='traffic'){
-  main=(!trackedNow?overviewMap(roads,true):'')+panel('Junction controls',form('road','Apply change',select('id','Junction',junctions)+select('mode','Condition',choices(['Auto','Hold','Roadblock','Accident','Failure']))+num('density','Density 0–100',100)))+panel('Road conditions',roadInfo||'No active changes')
+  const fleet=active.filter(c=>c.destination!=null)
+  const trips=fleet.map(c=>'<article><mark>Severity '+c.priority+'</mark><b>#'+esc(c.id.slice(0,8))+'</b><h3>'+junctions[c.pickup]+' &rarr; '+destinations[c.destination]+'</h3><p>'+esc(c.stage)+' &middot; '+(geometry(c,roads)?geometry(c,roads).total.toFixed(1)+' km modeled':'Route unavailable')+'</p><button type="button" data-track="'+esc(c.id)+'">View route</button></article>').join('')
+  main=(!trackedNow?overviewMap(roads,true):'')+'<div class="opsHead"><b>'+fleet.filter(c=>c.stage==='corridor').length+' active corridors</b><input id="opsSearch" type="search" placeholder="Search pickup or trip ID" aria-label="Filter active ambulances"></div><div class="opsTrips"><h2>Active ambulances</h2>'+trips+'<p id="opsEmpty" '+(trips?'hidden':'')+'>No matching trips</p></div>'+panel('Junction controls',form('road','Apply change',select('id','Junction',junctions)+select('mode','Condition',choices(['Auto','Hold','Roadblock','Accident','Failure']))+num('density','Density 0–100',100)))+panel('Road conditions',roadInfo||'No active changes')
   extra=queue
  }else{
   main=(role==='command'&&!trackedNow?overviewMap(roads,false):'')+queue

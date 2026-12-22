@@ -52,7 +52,23 @@ function activityExcel(events){
   'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+ns+'"><cols><col min="1" max="1" width="38" customWidth="1"/></cols><sheetData>'+data+'</sheetData></worksheet>'
  })
 }
+board.oninput=e=>{
+ if(e.target.id!=='opsSearch')return
+ const term=e.target.value.trim().toLowerCase()
+ let count=0
+ for(const item of board.querySelectorAll('.opsTrips article')){
+  item.hidden=!item.textContent.toLowerCase().includes(term)
+  if(!item.hidden)count++
+ }
+ byId('opsEmpty').hidden=count>0
+}
 board.onclick=e=>{
+ if(e.target.dataset?.track){
+  byId('follow').value=e.target.dataset.track
+  drawMap()
+  byId('tracker').scrollIntoView({block:'start'})
+  return
+ }
  const type=e.target.dataset?.report
  if(!type||!lastState)return
  const state=JSON.parse(lastState)

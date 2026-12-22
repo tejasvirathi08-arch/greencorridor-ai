@@ -1,0 +1,49 @@
+/* Stitch training screens */
+body:not([data-theme=dark]):is([data-role=driver],[data-role=traffic],[data-role=command]),body.labPage{
+ --bg:#f4f0e8;--panel:#fcfaf6;--ink:#2a2925;--sub:#56554d;--line:#dfddd5;--soft:#eae1d2;--accent:#425e48;--primary:#415b46;--on:white;background:var(--bg);color:var(--ink)
+}
+body:is([data-role=driver],[data-role=traffic],[data-role=command]) :is(article,section,#nav,.metrics>div){border-color:var(--line);box-shadow:none}
+body:is([data-role=driver],[data-role=traffic],[data-role=command]) :is(button,select,input){border-radius:10px}
+body:not([data-theme=dark]):is([data-role=driver],[data-role=traffic],[data-role=command]) #nav button[aria-current=true]{background:#e9dfcf;color:#29372d}
+#routeBrief{background:#425c48;color:white;padding:16px;border-radius:16px;margin:12px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#routeBrief[hidden]{display:none}
+#routeBrief .ico{width:38px;height:38px;background:#faf9f4;color:#425c48;border-radius:9px;padding:7px}
+#routeBrief div{flex:1 1 145px}
+#routeBrief strong{font-size:23px;display:block;letter-spacing:-.035em}
+#routeBrief span{font-size:12px;background:#216b42;color:#fff;padding:6px 10px;border-radius:22px}
+#routeBrief small{width:100%;border-top:1px solid #ffffff44;padding-top:8px;color:white}
+[data-role=driver][data-tab=home] #layout:has(#tracker:not([hidden])) .metrics{display:none}
+[data-role=driver] #tracker #streetHost iframe{height:clamp(280px,44vh,580px)}
+[data-role=driver] .queue article{border-radius:24px;padding:20px}
+[data-role=driver] .queue article button{width:100%;min-height:48px}
+.opsHead,.labHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.opsHead b,.labHead span{font-size:12px;padding:6px 12px;background:#c3f5cc;color:#153a26;border-radius:22px}
+.opsHead input{min-width:0;flex:1 1 165px;width:100%;padding:10px;border:1px solid var(--line)}
+.opsTrips article{padding:15px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px}
+.opsTrips article[hidden]{display:none}
+.opsTrips button,.labHead a{padding:9px 13px;color:var(--on);background:var(--primary);border:none;border-radius:9px;text-decoration:none;font-weight:600;font-size:13px;cursor:pointer}
+.opsTrips h3{font-size:16px;margin:8px 0}
+.opsTrips mark{background:#ffdbd8;color:#622b25;border-radius:20px;padding:4px 8px;font-size:12px;float:right}
+.opsTrips p{font-size:14px;margin:8px 0}
+body.labPage main,body.labPage header{max-width:1320px;padding:18px 4%}
+body.labPage header{color:#425c48;padding-bottom:0}
+.labPage h1{font-size:clamp(24px,3vw,34px);margin:0}
+#resilience .labHead span{background:#ffecd5;color:#553917}
+.labPresets,.labResults,.labSetup{display:grid;gap:12px;margin:14px 0}
+.labPresets{grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}
+.labPresets button,.labResults div,.labSetup>div,#resilience .labCompare{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel);color:var(--ink);min-width:0}
+.labPresets button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left;margin:0}
+.labPresets button[aria-pressed=true],.labResults div:nth-child(2){background:#425c48;color:white}
+.labResults{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.labResults strong{display:block;font-size:24px;letter-spacing:-.035em}
+.labResults span{font-size:13px}
+.labSetup svg{display:block;margin:12px auto;max-height:440px}
+.labSetup select{width:100%;min-width:0;color:var(--ink);background:var(--bg);border:1px solid var(--line)}
+.labSetup .waits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.labSetup label{display:block;min-width:0}
+#resilience .labCompare{margin:16px 0}
+.labPage article,.labPage details{background:var(--panel);border:1px solid var(--line)}
+@media(min-width:960px){
+ .labPage .labSetup,[data-client=site] #resilience .labSetup{grid-template-columns:minmax(0,1.7fr) minmax(305px,1fr)}
+ [data-client=site][data-role=traffic][data-tab=home] #layout:has(#tracker:not([hidden])){grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr)}
+}

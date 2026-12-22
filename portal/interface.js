@@ -23,7 +23,7 @@ const screens={
  citizen:['My journey','Journey','home','Roads','route'],
  driver:['Driver console','Route','route','Roads','pin'],
  hospital:['Hospital dispatch','Queue','unit','Capacity','bed'],
- traffic:['Traffic control','Junctions','route','Trips','unit'],
+ traffic:['Jaipur Central Command','Junctions','route','Trips','unit'],
  command:['Command centre','Overview','chart','Network','route'],
  admin:['Control centre','Overview','chart','Members','team']
 }
@@ -32,7 +32,7 @@ function preference(name,value){
  try{if(value!==undefined)localStorage.setItem(name,value);return localStorage.getItem(name)}catch{return ''}
 }
 function setTheme(){
- const dark=(manualTheme||(['command','traffic'].includes(activeRole)?'dark':'light'))==='dark'
+ const dark=(manualTheme||'light')==='dark'
  if(document.body)document.body.dataset.theme=dark?'dark':'light'
  if(typeof streetFrame!=='undefined'&&streetFrame)restartStreetMap()
  byId('theme').innerHTML=icon(dark?'sun':'moon')
