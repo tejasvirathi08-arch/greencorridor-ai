@@ -44,7 +44,7 @@ const send=data=>parent.postMessage(data,'*')
 const ui=id=>document.getElementById(id)
 ui('toggleStops').onclick=()=>ui('toggleStops').setAttribute('aria-pressed',String(!document.body.classList.toggle('quiet')))
 ui('fit').onclick=()=>{send({type:'fit'});lastFollow=false;fit()}
-let map,vehicle,pins=[],lastFollow=false,bounds,ready=false
+let searchPin,map,vehicle,pins=[],lastFollow=false,bounds,ready=false
 function pin(point,kind,title,text,index){
  const el=document.createElement(index==null?'div':'button')
  el.className='pin '+kind
@@ -108,6 +108,16 @@ try{
  window.addEventListener('message',event=>{
   if(event.source!==parent||!ready)return
   try{
+   if(['route','clearPin','modelPin'].includes(event.data?.type)){
+    searchPin?.remove()
+    searchPin=null
+   }
+   if(event.data?.type==='modelPin'){
+    const point=event.data.point
+    if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))return
+    searchPin=new maplibregl.Marker({color:'#db531c'}).setLngLat(point).addTo(map)
+    map.jumpTo({center:point,zoom:16})
+   }
    if(event.data?.type==='route')route(event.data)
    if(event.data?.type==='vehicle')move(event.data)
   }catch{send({type:'failed'})}

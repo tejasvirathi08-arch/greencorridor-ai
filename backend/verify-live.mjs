@@ -9,7 +9,7 @@ try {
   })
   console.log('Website status', response.status)
   if (response.status !== 200) throw Error('Check the production URL in Vercel.')
-  const mapResponse = await fetch('https://greencorridor-ai.vercel.app/map.html?v=jaipur-2', {redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(20000)})
+  const mapResponse = await fetch('https://greencorridor-ai.vercel.app/map.html?v=search-1', {redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(20000)})
   const expectedMap=normalize(readFileSync(new URL('../dist/online/map.html',import.meta.url),'utf8'))
   if(!mapResponse.ok||normalize(await mapResponse.text())!==expectedMap)throw Error('Street map does not match the latest local file.')
   console.log('Verified Jaipur street map with Junctions and Fit route controls.')

@@ -43,6 +43,7 @@ function marker(){
  byId('progress').textContent=Math.round(100*ratio)+'% · '+(routeModel.total*(1-ratio)).toFixed(1)+' km left'+(ratio===.98?' · Waiting for driver':'')
 }
 function drawMap(){
+ resetModelSearch()
  selectedTrip=tracked.find(c=>c.id===byId('follow').value)||tracked[0]
  if(!selectedTrip)return
  const c=selectedTrip
@@ -70,6 +71,41 @@ function drawMap(){
  byId('zoom').disabled=!routeModel
  syncStreetMap()
  marker()
+}
+function resetModelSearch(){
+ byId('modelQuery').value=byId('modelResults').textContent=''
+ byId('modelMap')?.querySelector?.('#modelPin')?.remove()
+ streetPost({type:'clearPin'})
+}
+function installModelSearch(){
+byId('modelClear').onclick=resetModelSearch
+byId('modelQuery').oninput=()=>{if(!byId('modelQuery').value)resetModelSearch()}
+byId('modelForm').onsubmit=e=>{
+ e.preventDefault()
+ const term=byId('modelQuery').value.trim().toLowerCase()
+ const list=byId('modelResults')
+ list.textContent=''
+ if(!term||!selectedTrip)return
+ let count=0
+ for(const [i,name] of [...roadNames,...destinations].entries()){
+  if(!name.toLowerCase().includes(term))continue
+  const point=i<nodes.length?nodes[i]:ends[i-nodes.length]
+  const button=document.createElement('button')
+  button.type='button'
+  button.textContent=name
+  button.onclick=()=>{
+   if(following)byId('zoom').onclick()
+   resetModelSearch()
+   list.textContent='Training location: '+name
+   const [x,y]=projectPoint(point)
+   byId('modelMap')?.insertAdjacentHTML?.('beforeend','<circle id="modelPin" pointer-events="none" cx="'+x+'" cy="'+y+'" r="21" fill="none" stroke="#db531c" stroke-width="6"/>')
+   streetPost({type:'modelPin',point:lngLat(point)})
+  }
+  list.append(button)
+  count++
+ }
+ if(!count)list.textContent='No training location found. Use Live OSM map for public addresses.'
+}
 }
 function inspectStop(event){
  const node=event.target.closest('[data-stop]')
@@ -99,7 +135,7 @@ function updateMap(s){
  lastMap=signature
  byId('tracker').hidden=!tracked.length
  if(typeof clearInterval==='function')clearInterval(ticker)
- if(!tracked.length){following=false;byId("zoom").textContent="Follow vehicle";stopStreetMap();selectedTrip=routeModel=null;byId('diagram').innerHTML=byId('follow').innerHTML='';byId('progress').textContent=byId('roadHint').textContent='';return}
+ if(!tracked.length){resetModelSearch();following=false;byId("zoom").textContent="Follow vehicle";stopStreetMap();selectedTrip=routeModel=null;byId('diagram').innerHTML=byId('follow').innerHTML='';byId('progress').textContent=byId('roadHint').textContent='';return}
  conditionsById=[]
  for(const r of s.roads)conditionsById[r.id]=r
  const pick=byId('follow')

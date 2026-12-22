@@ -7,6 +7,79 @@ const liveOSM=(()=>{
  const project=(lat,lon)=>[(lon+180)/360,(1-Math.asinh(Math.tan(clamp(lat,-85.05112878,85.05112878)*Math.PI/180))/Math.PI)/2]
  const jaipur=()=>project(26.91,75.8)
  let centre=jaipur(),zoom=12,active=false,local=null,shared=[],tracking=null,timer,serial=0,pinch=0
+ let place=null,request=null
+ const query=byId('placeQuery'),results=byId('placeResults')
+ function clearPlace(){
+  request?.abort()
+  request=null
+  place=null
+  query.value=results.textContent=''
+  if(active)paint()
+ }
+ function choosePlace(point){
+  if(!active)return
+  place=point
+  focus.value=''
+  centre=project(point.lat,point.lon)
+  zoom=16
+  results.textContent='Pinned: '+point.label
+  query.blur?.()
+  canvas.scrollIntoView?.({block:'nearest'})
+  paint()
+ }
+ byId('placeClear').onclick=clearPlace
+ query.oninput=()=>{
+  request?.abort()
+  request=null
+  results.textContent=''
+  if(!query.value)clearPlace()
+ }
+ byId('placeForm').onsubmit=async e=>{
+  e.preventDefault()
+  if(!active)return
+  request?.abort()
+  request=null
+  const term=query.value.trim()
+  const coords=term.match(/^([+-]?\d{1,3}(?:\.\d+)?)\s*,\s*([+-]?\d{1,3}(?:\.\d+)?)$/)
+  if(coords){
+   const lat=Number(coords[1]),lon=Number(coords[2])
+   if(Math.abs(lat)>85.05112878||Math.abs(lon)>180){results.textContent='Coordinates outside map range.';return}
+   choosePlace({lat,lon,label:lat+', '+lon})
+   return
+  }
+  if(term.length<2||/^[+.,\s0-9-]+$/.test(term)){results.textContent='Enter a place name or coordinates like 26.91, 75.80.';return}
+  const controller=request=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),10000)
+  results.textContent='Searching OpenStreetMap?'
+  try{
+   const params=new URLSearchParams({q:term,limit:'6',lat:'26.91',lon:'75.80'})
+   const res=await fetch('https://photon.komoot.io/api/?'+params,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'})
+   if(!res.ok)throw Error()
+   const data=await res.json()
+   if(!active||request!==controller)return
+   results.textContent=''
+   let count=0
+   for(const feature of data.features.slice(0,6)){
+    if(feature?.geometry?.type!=='Point')continue
+    const [lon,lat]=feature.geometry.coordinates
+    if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>85.05112878||Math.abs(lon)>180)continue
+    const p=feature.properties||{}
+    const label=[...new Set([p.name,[p.housenumber,p.street].filter(Boolean).join(' '),p.district,p.city,p.state,p.country].filter(Boolean))].join(', ')||lat+', '+lon
+    const b=document.createElement('button')
+    b.type='button'
+    b.textContent=label
+    b.onclick=()=>choosePlace({lat,lon,label})
+    results.append(b)
+    count++
+   }
+   if(!count)results.textContent='No places found. Try a landmark or add the city.'
+  }catch{
+   if(request===controller)results.textContent='Place search unavailable. Retry later or enter latitude, longitude.'
+  }finally{
+   clearTimeout(timer)
+   if(request===controller)request=null
+  }
+ }
  const world=()=>256*2**zoom
  const valid=p=>Number.isFinite(p.lat)&&Math.abs(p.lat)<=90&&Number.isFinite(p.lon)&&Math.abs(p.lon)<=180&&Number.isFinite(p.accuracy)&&p.accuracy>=0&&Math.abs(Date.now()-p.time)<30000
  const positions=()=>[...(local?[local]:[]),...shared].filter(valid)
@@ -40,11 +113,12 @@ const liveOSM=(()=>{
   for(const [id,img] of tiles)if(!visible.has(id)){img.remove();tiles.delete(id)}
   const marks=byId('osmMarkers')
   marks.replaceChildren()
-  for(const p of positions()){
+  for(const p of [...positions(),...(place?[place]:[])]){
    const [x,y]=project(p.lat,p.lon)
    const dot=document.createElement('div'),label=document.createElement('span')
    label.textContent=p.label+' · ±'+Math.ceil(p.accuracy)+' m'
    dot.className=p.id==='me'?'osmDot':'osmDot driver'
+   if(p===place){dot.className='osmDot place';label.textContent=p.label.split(',')[0].slice(0,32)}
    dot.style.left=Math.round((x+Math.round(centre[0]-x))*size-left)+'px'
    dot.style.top=Math.round(y*size-top)+'px'
    dot.append(label)
@@ -82,6 +156,7 @@ const liveOSM=(()=>{
  function close(){
   if(!active)return
   active=false
+  clearPlace()
   stop()
   clearInterval(timer)
   pointers.clear()
@@ -118,7 +193,7 @@ const liveOSM=(()=>{
    const point={id:'me',label:'You',lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy,time:p.timestamp}
    if(!valid(point))return
    local=point
-   if(first){
+   if(first&&!place){
     first=false
     zoom=point.accuracy>500?13:16
     refresh()

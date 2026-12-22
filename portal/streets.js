@@ -52,7 +52,7 @@ function syncStreetMap(){
  frame.title='Jaipur training route on a street map'
  frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox')
  frame.referrerPolicy='no-referrer'
- frame.src='./map.html?v=jaipur-2'+(document.body.dataset.theme==='dark'?'#dark':'')
+ frame.src='./map.html?v=search-1'+(document.body.dataset.theme==='dark'?'#dark':'')
  streetMode(false,'Loading street map...')
  byId('streetHost').append(frame)
  streetTimer=setTimeout(unavailable,18000)

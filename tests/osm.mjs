@@ -10,6 +10,7 @@ const get=id=>els[id]??=element()
 Object.assign(get('osmCanvas'),{clientWidth:360,clientHeight:430})
 let time=Date.now(),ok,fail,cleared=false,visibility,poll
 const ctx=vm.createContext({
+ AbortController,URLSearchParams,setTimeout,clearTimeout,
  Date:class extends Date{static now(){return time}},
  document:{createElement:element,addEventListener:(event,fn)=>visibility=fn},
  byId:get,esc:String,screens:{admin:1,driver:1,citizen:1,command:1},
@@ -38,6 +39,36 @@ ok({timestamp:time,coords:{latitude:26.91,longitude:75.8,accuracy:12}})
 assert.equal(marks().length,1)
 assert.equal(marks()[0].style.left,'180px')
 assert.equal(get('osmFocus').value,'me')
+const search=async q=>{
+ get('placeQuery').value=q
+ await get('placeForm').onsubmit({preventDefault(){}})
+}
+let requests=0
+ctx.fetch=async url=>{
+ requests++
+ assert.equal(new URL(url).searchParams.get('q'),'SMS Hospital')
+ return Response.json({features:[{geometry:{type:'Point',coordinates:[75.81,26.9]},properties:{name:'SMS Hospital',city:'Jaipur'}}]})
+}
+await search('26.90, 75.81')
+assert.equal(requests,0)
+assert.equal(marks().length,2)
+assert.equal(marks()[1].style.left,'180px')
+assert.equal(get('osmFocus').value,'')
+get('placeClear').onclick()
+assert.equal(marks().length,1)
+await search('SMS Hospital')
+assert.equal(requests,1)
+const result=get('placeResults').children[0]
+assert.equal(result.textContent,'SMS Hospital, Jaipur')
+result.onclick()
+assert.equal(marks()[1].className,'osmDot place')
+assert(!cleared)
+get('placeClear').onclick()
+await search('91,200')
+assert.match(get('placeResults').textContent,/outside map range/)
+ctx.fetch=async()=>{throw Error('offline')}
+await search('Jaipur')
+assert.match(get('placeResults').textContent,/unavailable/)
 live.sync({role:'command',fixes})
 assert.equal(marks().length,2)
 time+=31000

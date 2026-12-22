@@ -15,3 +15,12 @@
 .osmDot{position:absolute;transform:translate(-50%,-50%);width:21px;height:21px;background:#1265c6;border:3px solid white;box-shadow:0 0 0 8px #1265c62e,0 2px 5px #0004;border-radius:50%;box-sizing:border-box}
 .osmDot.driver{background:#087548;box-shadow:0 0 0 8px #0875482e,0 2px 5px #0004}
 .osmDot span{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);background:#fff;color:#153d35;font:600 12px system-ui;border-radius:7px;padding:5px 8px;white-space:nowrap;box-shadow:0 1px 6px #0003}
+form.placeSearch,#tracker form.placeSearch,#osmPanel form.placeSearch{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;margin:12px 0 6px}
+.placeSearch :is(button,input){margin:0;min-width:0;width:100%;min-height:44px;padding:9px;font-size:14px}
+.placeResults{max-height:225px;overflow:auto;overflow-wrap:anywhere;font-size:14px}
+.placeResults:not(:empty){padding:8px 0}
+.placeResults button{display:block;width:100%;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px;margin:3px 0;white-space:normal}
+.placeResults button:is(:hover,:focus-visible){background:var(--soft);color:var(--ink)}
+.osmDot.place{background:#db531c;box-shadow:0 0 0 7px #db531c33}
+.osmDot.place span{max-width:190px;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:460px){#tracker form.placeSearch,#osmPanel form.placeSearch{grid-template-columns:1fr 1fr}.placeSearch input{grid-column:1/-1;font-size:16px}}

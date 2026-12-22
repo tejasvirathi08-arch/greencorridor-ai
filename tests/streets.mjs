@@ -13,13 +13,13 @@ const ctx=vm.createContext({
 vm.runInContext(html.split('<script>')[1].split('</script>')[0],ctx)
 ctx.location={protocol:'https:'}
 ctx.document.body={dataset:{theme:'dark'}}
-ctx.document.createElement=()=>frame={setAttribute(){},remove(){},contentWindow:{postMessage:m=>messages.push(m)}}
+ctx.document.createElement=tag=>tag==='button'?{}:frame={setAttribute(){},remove(){},contentWindow:{postMessage:m=>messages.push(m)}}
 const run=code=>vm.runInContext(code,ctx)
 run("updateMap({role:'pending'})")
 assert.equal(get('previewRoute').hidden,true)
 run("updateMap({role:'citizen',roads:[]})")
 get('previewRoute').onclick()
-assert.equal(frame.src,'./map.html?v=jaipur-2#dark')
+assert.equal(frame.src,'./map.html?v=search-1#dark')
 receive({source:{},data:{type:'ready'}})
 assert.equal(messages.length,0)
 const send=type=>receive({source:frame.contentWindow,data:{type}})
@@ -37,6 +37,15 @@ get('zoom').onclick()
 assert(messages.at(-1).following)
 send('fit')
 assert.equal(messages.at(-1).following,false)
+let match
+get('modelResults').append=b=>match=b
+get('modelQuery').value='rambagh'
+get('modelForm').onsubmit({preventDefault(){}})
+assert.equal(match.textContent,'Rambagh Circle')
+match.onclick()
+assert.equal(messages.at(-1).type,'modelPin')
+get('modelClear').onclick()
+assert.equal(messages.at(-1).type,'clearPin')
 send('failed')
 assert.equal(get('diagram').hidden,false)
 assert.match(get('mapStatus').textContent,/unavailable/)
