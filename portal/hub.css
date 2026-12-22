@@ -1,0 +1,17 @@
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#163d34;font:16px/1.55 system-ui,sans-serif}
+main{width:min(92%,1140px);margin:30px auto}
+[hidden]{display:none!important}#taskSteps{margin:20px 0;padding:20px;border:1px solid #91b2a7;border-radius:16px}#taskSteps li{margin:10px 0}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:34px;background:#123f35;color:#f5faef;border-radius:26px;padding:clamp(24px,4vw,52px)}
+.hero svg{width:100%;height:auto}.hero p{max-width:490px;color:#d1e5db;margin:0 0 25px}.hero small,em{color:#f2cc81;font-style:normal}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em}h1{font-size:clamp(2.2rem,5vw,4rem);margin:12px 0 16px}h2{font-size:1.65rem}small{font-weight:750;letter-spacing:.1em}
+a{color:inherit;text-underline-offset:4px}.actions,.line{display:flex;flex-wrap:wrap;align-items:center;gap:20px}.actions a,.actions button{font-weight:650}
+.cta,.actions button{background:#e2f4d8;color:#153d33;padding:11px 18px;border-radius:10px;text-decoration:none;border:none;font-size:1rem;cursor:pointer}
+.line{justify-content:space-between;margin:16px 0 0}.line span{font-size:.87rem;font-weight:600}
+#roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+#roles a{background:#fff;border-radius:18px;border:1px solid #dce3d9;padding:22px;display:block;text-decoration:none;transition:transform .2s,border .2s}
+#roles a:hover{transform:translateY(-3px);border-color:#347c5e}#roles small{color:#37735c}#roles i{float:right;font-style:normal}h3{font-size:1.36rem;margin:.7em 0 .3em}
+#roles p{font-size:.93rem;color:#4f645a;margin:0}#bench{padding:20px 26px;margin-top:20px;border:1px solid #719384;border-radius:18px}#bench h2{margin:0}#bench button{background:#185642;color:white}.guide{display:grid;grid-template-columns:1fr 2fr;gap:14px;background:#e4ede1;border-radius:18px;margin:24px 0;padding:28px}
+ol{margin:0;padding-left:24px}li+li{margin-top:10px}li::marker{font-weight:700}footer{padding-bottom:24px}
+html[data-night] #roles a,html[data-night] .guide{background:#193b34;border-color:#396657}html[data-night] #roles p,html[data-night] #roles small{color:#c2ddcf}
+@media(max-width:760px){.hero,.guide{grid-template-columns:1fr}.hero svg{display:none}#roles{grid-template-columns:1fr 1fr}}@media(max-width:520px){#roles{grid-template-columns:1fr}.line{gap:0;margin-bottom:1rem}}
+@media(prefers-reduced-motion:reduce){#roles a{transition:none}}

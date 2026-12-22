@@ -1,0 +1,24 @@
+{
+  "name": "GreenCorridor AI · Jaipur Training",
+  "short_name": "GreenCorridor",
+  "start_url": "/hub/",
+  "id": "/hub/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f5ef",
+  "theme_color": "#123f35",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}

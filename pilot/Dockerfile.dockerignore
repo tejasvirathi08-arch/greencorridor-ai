@@ -1,0 +1,10 @@
+**
+!backend/
+!backend/validation.mjs
+!console/
+!console/vendor/
+!console/vendor/**
+!pilot/
+!pilot/*.mjs
+!pilot/web/
+!pilot/web/**

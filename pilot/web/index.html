@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenCorridor AI · Field pilot</title>
+<link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/pilot.css"><script defer src="/leaflet.js"></script><script defer src="/pilot.js"></script>
+</head><body><header><b>✚ GreenCorridor AI</b><span>Closed exercise</span><nav><button data-page="citizen">Practice request</button><button data-page="staff">Staff</button><button data-page="join">Apply</button><button id="exit" hidden>Sign out</button></nav></header>
+<main><div class="notice">Exercise only. No emergency service is contacted. Use fictional locations and no patient details.</div>
+<div id="status" role="status"></div>
+<section id="citizen">
+<small>01 / REQUEST</small><h1>Start a practice pickup</h1>
+<form id="send"><label>Meeting point<input required maxlength="90" name="pickup" placeholder="North entrance"></label>
+<button type="button" id="locate" class="soft">Attach my current location</button><p id="position">Optional. The assigned team will see your coordinates.</p>
+<label><input type="checkbox" name="share"> Allow the assigned driver to send this pickup location to TomTom for a traffic preview.</label>
+<button>Submit exercise request</button></form><article hidden id="receipt"></article></section>
+<section id="join" hidden><small>02 / ENROLMENT</small><h1>Apply for staff access</h1>
+<form id="register"><label>Role<select name="role"><option value="hospital">Hospital dispatcher</option><option value="driver">Ambulance driver</option><option value="traffic">Traffic observer</option></select></label>
+<label>Organization or vehicle ID<input name="unit" required minlength="2" maxlength="64"></label>
+<label>Choose a login ID<input required name="login" maxlength="80" autocomplete="username"></label>
+<label>Unique passphrase · 15–128 characters<input name="password" required minlength="15" maxlength="128" type="password" autocomplete="new-password"></label>
+<p>A local operator must verify your affiliation before access is granted.</p><button>Apply for review</button></form></section>
+<section id="staff" hidden><small>03 / OPERATIONS</small><h1 id="heading">Staff sign in</h1>
+<form id="login"><label>Login ID<input name="login" required autocomplete="username"></label><label>Passphrase<input type="password" name="password" required autocomplete="current-password"></label><button>Sign in</button></form>
+<div id="desk" hidden><div class="row"><b id="account"></b><button id="refresh" class="soft">Refresh</button></div><p id="updated"></p>
+<div id="jobs"></div><article id="geo" hidden><div id="map"></div><p id="legend"></p><div id="directions"></div></article></div></section>
+</main></body></html>

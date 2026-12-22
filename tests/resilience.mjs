@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict'
+import vm from 'node:vm'
+import {readFileSync} from 'node:fs'
+import '../backend/build-resilience.mjs'
+const board={querySelector:()=>({focus(){}})}
+const ctx=vm.createContext({document:{getElementById:()=>board}})
+const run=code=>vm.runInContext(code,ctx)
+run(readFileSync('dist/Jaipur-Resilience-Lab.html','utf8').split('<script>')[1].split('</script>')[0])
+assert.match(board.innerHTML,/10.5 min mean · 195 impact points/)
+assert.match(board.innerHTML,/13.0 min mean · 140 impact points/)
+const change=(lab,value)=>board.onchange({target:{dataset:{lab},value}})
+for(let fault=0;fault<=6;fault++){
+ change('fault',fault)
+ assert.doesNotMatch(board.outerHTML,/NaN|undefined|Infinity/)
+}
+change('fault',0)
+change('exclude',3)
+assert.doesNotMatch(board.outerHTML,/<h3>Central/)
+change('exclude',0)
+change('policy',0)
+assert.match(board.outerHTML,/30 s conflict delay/)
+run('const compare=(beds,roads=[],wait=[1,1,1])=>simulateFleet([...sampleCalls].reverse(),roads,beds,wait,0)')
+assert.equal(run('compare([0,0,0]).some(r=>r.path)'),false)
+assert.equal(run('compare([0,1,0]).find(r=>r.path).priority'),5)
+assert.equal(run('compare([0,2,0])[1].hold'),30)
+assert.equal(run('compare([0,2,0],[,{mode:"Failure"}]).some(r=>r.path)'),false)
+assert.equal(run('compare([2,2,2],[],[0,60,60])[0].i'),0)
+assert.equal(run('locatePost(sampleCalls,junctions.map(()=>({mode:"Accident"})))'),undefined)
+assert.equal(run('locatePost(Array(50).fill({pickup:6}),[]).i'),6)
+assert.match(run('scoreDrill({cases:[{stage:"received",prepared:true},{stage:"cancelled"}]})'),/50 \/ 100/)
+assert.ok(run('labSettings.source=1;labPanel({cases:sampleCalls.map(c=>({...c,stage:"waiting"})),roads:[],facilities:[]})').includes('0/3 routed'))
+console.log('Offline lab, policies, incidents, capacity, priority, coverage and score checks passed')
+const csv='date,hour,zone,count\n2026-01-01,9,6,60\n2026-01-02,9,6,40\n2026-01-02,10,2,1'
+change('history',csv)
+assert.equal(run('demandProfile(labHistory,9).counts[6]'),50)
+assert.match(board.outerHTML,/Suggested standby post<\/h3><p>JLN Marg/)
+change('history',csv+'\n2026-01-02,9,6,1')
+assert.match(board.outerHTML,/duplicate/)
+assert.equal(run('labHistory.length'),3)
+change('hour',11)
+assert.match(board.outerHTML,/No observations/)
+change('clearHistory',1)
+assert.equal(run('labHistory.length'),0)
+change('traffic',3)
+change('fault',2)
+assert.match(board.outerHTML,/After repair/)

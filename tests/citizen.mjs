@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict'
+process.env.DB=':memory:'
+const {api}=await import('../backend/routes.mjs')
+const {db,run}=await import('../backend/database.mjs')
+const {predict}=await import('../backend/forecast.mjs')
+const {preview}=await import('../backend/roads.mjs')
+const [hospital,driver,other,traffic,admin]=[1,2,3,4,5].map(demo=>api('/login',{demo}).token)
+const state=token=>api('/state',{},token)
+const details={pickup:'Durgapura',severity:5,category:'Stroke',lat:26.85,lon:75.797}
+const ticket=api('/request',details)
+const assign={id:ticket.id,driver:2,hospital:1,destination:'SMS Hospital Trauma Centre'}
+assert.equal(state(traffic).inbox.length,0)
+assert.equal(state(hospital).inbox[0].score,50)
+assert.equal(api('/track',ticket).status,'waiting')
+assert.throws(()=>api('/track',{key:'wrong'}))
+assert.throws(()=>api('/assign',assign,driver))
+const trip=api('/assign',assign,admin)
+assert.throws(()=>api('/assign',{...assign,driver:3},hospital))
+assert.equal(state(other).trips.length,0)
+assert.equal(state(driver).trips[0].pickupFix.lat,26.85)
+assert.equal(api('/track',ticket).status,'requested')
+assert.throws(()=>api('/track',{...ticket,cancel:true}))
+api('/trip',{...trip,action:'accept'},driver)
+api('/trip',{...trip,action:'position',lat:26.854,lon:75.797},driver)
+assert.equal(state(traffic).trips[0].route.near,0)
+assert.equal(api('/track',ticket).source,'GPS')
+api('/trip',{...trip,action:'position',lat:26.84,lon:75.797},driver)
+assert.equal(state(admin).trips[0].route.near,-1)
+assert.equal(state(admin).trips[0].signal,'Outside zone')
+const now=Date.now()
+for(let j=0;j<3;j++)run('INSERT INTO observations(junction,stamp,density) VALUES(?,?,?)',3,now-(2-j)*60000,20+10*j)
+assert.equal(predict(3,now),50)
+assert.equal(predict(3,now+1000000),null)
+api('/signal',{id:3,density:55,mode:'Failure'},traffic)
+assert.equal(state(admin).roads[3].mode,'Failure')
+assert.ok(!state(admin).trips[0].route.directions.some(d=>d.id===3))
+delete process.env.TOMTOM_KEY
+await assert.rejects(preview(trip,driver),/TOMTOM_KEY/)
+await assert.rejects(preview(trip,other),/unavailable/)
+process.env.TOMTOM_KEY='fixture'
+const original=globalThis.fetch
+globalThis.fetch=async url=>{
+ assert.match(url.pathname,/26.85,75.797:26.913,75.813/)
+ assert.equal(url.searchParams.get('traffic'),'true')
+ return {json:async()=>({routes:[{summary:{travelTimeInSeconds:100,trafficDelayInSeconds:12},legs:[{points:[{latitude:26,longitude:75}]}]}]})}
+}
+assert.equal((await preview(trip,driver)).delay,12)
+globalThis.fetch=original
+api('/trip',{...trip,action:'arrive'},driver)
+assert.equal(api('/track',{...ticket,rating:4}).rating,4)
+assert.throws(()=>api('/track',{...ticket,rating:5}))
+assert.equal(state(admin).ratings.mean,4)
+assert.equal(db.prepare('SELECT lat FROM calls WHERE id=?').get(ticket.id).lat,null)
+const spare=api('/request',details)
+assert.equal(api('/track',{...spare,cancel:true}).status,'cancelled')
+assert.equal(state(admin).inbox.length,0)
+assert.throws(()=>api('/audit',{},traffic))
+assert.ok(api('/audit',{},admin).ok)
+run("UPDATE events SET message='changed' WHERE id=1")
+assert.equal(api('/audit',{},admin).ok,false)
+db.close()
+console.log('Citizen, command, GPS, forecast, traffic fixture and audit tests passed')

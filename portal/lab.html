@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journey comparison | GreenCorridor</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:24px;background:#edf3ee;color:#123f35;font:16px/1.5 system-ui}
+header,section,aside{border-radius:20px;padding:24px;background:white;margin-bottom:16px}
+header{background:#103c35;color:white}a{color:#c7edb6}h1{font-size:clamp(26px,5vw,44px);margin:12px 0}h2,h3,p{margin:8px 0}
+main{display:grid;grid-template-columns:280px 1fr;gap:16px}label,select,input{display:block;width:100%}label{margin:14px 0;font-weight:600}
+button,select,input{padding:11px;border:1px solid #91b2a7;border-radius:10px;background:white;color:inherit;font:inherit;margin-top:4px}
+button{cursor:pointer;background:#145947;color:white;font-weight:600}button:disabled{opacity:.5}
+.bar{height:18px;border-radius:6px;background:#e0a23b;margin:6px 0 16px}.bar.second{background:#198063}
+strong{font-size:24px}small{letter-spacing:.08em}summary{cursor:pointer;font-weight:bold}
+#outcome{background:#e2f2e4;padding:16px;border-radius:12px;margin-top:16px}output{display:block}
+@media(max-width:740px){main{display:block}body{padding:10px}}
+@media print{body,header{background:white;color:black}aside,button,a,.tools{display:none}main{display:block}header,section{padding:4px}section{break-inside:avoid}}
+</style>
+<header><a href="/hub/">← All roles</a><h1>What changes with priority?</h1>Independent simulation · Durgapura to SMS Hospital · No live trips or signal changes</header>
+<main><aside><h2>Scenario</h2>
+<form id="controls">
+<label>Closed junction<select name="closure"><option value="-1">None</option><option value="1">Tonk Road</option><option value="2">Gopalpura Bypass</option><option value="3">Gandhi Nagar</option><option value="4">Nehru Place</option><option value="5">Rambagh Circle</option><option value="6">JLN Marg</option><option value="7">SMS approach</option></select></label>
+<label>Main road density (0–100)<input name="density" type="number" min="0" max="100" required value="0"></label>
+<label>Standard wait per light (s)<input name="wait" type="number" min="0" max="90" required value="25"></label>
+<label>B arrives after A (s)<input name="gap" type="number" min="0" max="60" required value="5"></label>
+<label>First if in conflict<select name="first"><option>A</option><option>B</option></select></label>
+<button>Run comparison</button> <button type="reset">Reset</button></form>
+<p>Try a 0 s wait and put B first. Does A still benefit?</p></aside>
+<div><section aria-live="polite" id="report"></section>
+<section class="tools"><h2>Supabase reports</h2>
+<p>Share this simulation with everyone using the same project. Feedback and dispatch records stay local.</p>
+<button id="upload" disabled>Save to Supabase</button> <button id="recent">Load latest 10</button>
+<output id="cloudStatus" role="status">Optional ? See docs/Supabase.md for setup.</output>
+<div id="history"></div></section>
+<section class="tools"><h2>Debrief</h2>
+<button id="print">Print / save PDF</button> <button id="save">Download report</button>
+<p>Optional anonymous usability check. With consent, record one attempt per participant. No names or patient details. Responses stay in this tab until downloaded.</p>
+<form id="feedback">
+<label>Task<select name="task"><option>Dispatch and handover</option><option>Explain the bypass</option><option>Resolve the conflict</option></select></label>
+<label>Outcome<select name="outcome" required><option value="">Choose outcome</option><option>Independent</option><option>Assisted</option><option>Incomplete</option></select></label>
+<label>Ease (1 difficult to 5 easy)<input name="ease" type="number" required min="1" max="5"></label>
+<label>Most difficult part<select name="issue"><option>None</option><option>Navigation</option><option>Terminology</option><option>Controls</option><option>Reading results</option></select></label>
+<button>Record attempt</button></form><output id="summary"></output>
+<button id="undo" disabled>Undo last</button></section>
+<section class="tools"><details><summary>ESP32 tabletop LED check</summary>
+<p>Use only the isolated SignalDemo board from the prototype guide. Disconnect other serial devices. Expect red, green for 2 seconds, then red. The board should revert to red after 4 seconds without commands. Confirm visually.</p>
+<button id="led">Select board and test</button><output id="status"></output></details></section></div></main>
+<script src="/lab.js"></script></html>

@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>GreenCorridor layout checks</title>
+<style>body{font:16px system-ui;margin:3rem;color:#103c35}iframe{position:fixed;left:-3000px;border:0}li{margin:1rem}</style>
+<h1>GreenCorridor layout checks</h1>
+<p>Select the generated dist/online/index.html file to measure the landing page and login dialog locally.</p>
+<input type="file" accept=".html"><ol></ol>
+<script>
+document.querySelector('input').onchange=async event=>{
+ const file=event.target.files[0]
+ if(!file)return
+ const html=await file.text()
+ const list=document.querySelector('ol')
+ list.replaceChildren()
+ for(const [w,h] of [[1440,900],[1366,768],[1024,600],[930,681],[390,844],[320,640]]){
+  const frame=document.createElement('iframe')
+  frame.width=w
+  frame.height=h
+  document.body.append(frame)
+  const ready=new Promise(resolve=>frame.onload=resolve)
+  frame.srcdoc=html
+  await ready
+  const d=frame.contentDocument,root=d.documentElement,login=d.getElementById('login')
+  const item=document.createElement('li')
+  const desktop=w>=930
+  let ok=root.scrollWidth<=w && (!desktop||root.scrollHeight<=h)
+  const height=root.scrollHeight
+  if(desktop){
+   ok=ok && !login.offsetHeight
+   d.getElementById('openLogin').click()
+   const dialog=d.getElementById('loginDialog')
+   ok=ok && dialog.open && login.offsetWidth>0 && dialog.scrollWidth<=dialog.clientWidth
+   d.getElementById('closeLogin').click()
+   ok=ok && !dialog.open
+  }else ok=ok && login.offsetWidth>0
+  item.textContent=w+' x '+h+' - '+(ok?'Pass':'Review')+' - page height '+height+' px'
+  list.append(item)
+  frame.remove()
+ }
+}
+</script>

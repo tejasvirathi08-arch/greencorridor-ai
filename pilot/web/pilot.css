@@ -1,0 +1,18 @@
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;margin:0;background:#f3f5ee;color:#153a34}
+header,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem}header{background:#113e36;color:white;padding:18px 5%}header b{font-size:1.3rem;letter-spacing:-.04em}header span{color:#ffdb96}nav{margin-left:auto}nav button{background:#ffffff15}
+main{margin:auto;max-width:1040px;width:91%;padding-bottom:64px}.notice{border-left:4px solid #d29c41;background:#fff2d7;padding:14px 18px;margin:24px 0}
+small{font-weight:700;letter-spacing:.16em;color:#396c5a}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.05em;margin:12px 0 24px}
+form,article{background:white;border:1px solid #d2e2da;border-radius:20px;padding:clamp(18px,4vw,32px);margin-bottom:18px;overflow-wrap:anywhere}form{max-width:620px}
+label{display:block;font-weight:600;margin:0 0 18px}button,input,select{font:inherit;border-radius:9px;padding:11px 15px}input:not([type=checkbox]),select{display:block;width:100%;margin-top:5px;border:1px solid #afc8bd}
+button{background:#12694f;color:#fff;border:0;font-weight:600;cursor:pointer}button:hover{filter:brightness(1.12)}button:disabled{opacity:.55}button.soft{background:#ddece2;color:#174838}.row{justify-content:space-between}
+#status{color:#9d351b;font-weight:600;margin-bottom:18px}#map{height:370px;background:#e3ece6;border-radius:14px}
+h2{margin:0 0 10px}#jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}#jobs form{padding:0;border:0;margin:0}
+@media(max-width:650px){nav{margin:0;gap:5px}nav button{padding:9px;font-size:14px}#map{height:285px}}
+
+header{background:#123f35;padding:12px 4.5%}
+header b{letter-spacing:-.55px;font-size:19px}
+body{background:#f3f5ef;color:#123f35}
+button{min-height:44px;background:#116a50;border-radius:11px}
+article,form{border-color:#d9e4db;border-radius:18px}
+:focus-visible{outline:3px solid #d7972b;outline-offset:3px}
+@media(max-width:650px){nav{flex-wrap:wrap}button{max-width:100%;overflow-wrap:anywhere}}

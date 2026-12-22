@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.1/maplibre-gl.js; worker-src blob:; connect-src blob: data: https://tiles.openfreemap.org https://*.openfreemap.org; style-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src data: blob: https://*.openfreemap.org; base-uri 'none'; form-action 'none'">
+<title>Jaipur training map</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.1/maplibre-gl.css">
+<style>
+html,body,#map{margin:0;width:100%;height:100%;background:#dce9e3;font:14px system-ui}
+.pin{display:grid;place-items:center;box-sizing:border-box;padding:0;height:18px;width:18px;border:2px solid white;background:#105b51;color:white;border-radius:50%;box-shadow:0 1px 5px #092c3c77;cursor:pointer;font:bold 13px system-ui}
+.pin:focus,.pin:hover{outline:3px solid #f3c04f;z-index:5}
+.closed,.hold,.start{width:24px;height:24px}
+.closed{background:#bb3632}.hold{background:#935000}.start{background:#0a647d}
+.hospital,.vehicle{width:32px;height:32px;border-radius:10px;font-size:21px;cursor:default;pointer-events:none}
+.vehicle{width:42px;background:#ffca5e;color:#113f37;border-radius:16px;z-index:4}
+.hospital{background:#0a5749;z-index:3}
+</style></head><body>
+<div id="map" aria-label="Simulated ambulance corridor in Jaipur"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.1/maplibre-gl.js"></script>
+<script>
+const send=data=>parent.postMessage(data,'*')
+let map,vehicle,pins=[],lastFollow=false,bounds,ready=false
+function pin(point,kind,title,text,index){
+ const el=document.createElement(index==null?'div':'button')
+ el.className='pin '+kind
+ el.title=title
+ el.setAttribute('aria-label',title)
+ el.textContent=text
+ if(index!=null)el.onclick=()=>send({type:'inspect',index})
+ if(kind==='vehicle')el.innerHTML='<svg width="32" height="24" viewBox="0 0 40 28" fill="white" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 22V4H24V9H32L38 17V22Z"/><path d="M24 9V22M28 11V16H36M13 8V18M8 13H18"/><circle cx="10" cy="23" r="4"/><circle cx="30" cy="23" r="4"/></svg>'
+ return new maplibregl.Marker({element:el}).setLngLat(point).addTo(map)
+}
+function fit(){
+ if(bounds&&!lastFollow&&map.getContainer().clientWidth)map.fitBounds(bounds,{padding:48,maxZoom:15,duration:0})
+}
+function route(data){
+ map.resize()
+ pins.forEach(p=>p.remove())
+ pins=[]
+ if(vehicle){vehicle.remove();vehicle=null}
+ const line={type:'FeatureCollection',features:data.points.length>1?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:data.points}}]:[]}
+ if(map.getSource('drill'))map.getSource('drill').setData(line)
+ else{
+  map.addSource('drill',{type:'geojson',data:line})
+  for(const [id,color,width] of [['outline','#08463e',10],['corridor','#3ce79c',6]]){
+   map.addLayer({id,type:'line',source:'drill',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':width}})
+  }
+ }
+ data.stops.forEach(({point,name,mode},i)=>{
+  const [kind,text]=mode==='Hold'?['hold','II']:mode!=='Auto'?['closed','X']:i===data.pickup?['start','P']:['','']
+  pins.push(pin(point,kind,name+' - '+mode,text,i))
+ })
+ pins.push(pin(data.destination,'hospital',data.hospital,'+'))
+ bounds=new maplibregl.LngLatBounds()
+ for(const p of [data.destination,data.stops[data.pickup].point,...data.points])bounds.extend(p)
+ lastFollow=data.following&&data.points.length>0
+ fit()
+}
+function move(data){
+ if(!vehicle)vehicle=pin(data.point,'vehicle','Simulated ambulance','')
+ else vehicle.setLngLat(data.point)
+ if(data.following)map.jumpTo({center:data.point,zoom:15})
+ const reset=lastFollow&&!data.following
+ lastFollow=data.following
+ if(reset)fit()
+}
+try{
+ map=new maplibregl.Map({container:'map',center:[75.808,26.884],zoom:11,
+  style:'https://tiles.openfreemap.org/styles/'+(location.hash==='#dark'?'dark':'liberty'),
+  attributionControl:false,renderWorldCopies:false})
+ map.addControl(new maplibregl.NavigationControl(),'top-right')
+ map.addControl(new maplibregl.AttributionControl({compact:true}))
+ map.addControl(new maplibregl.ScaleControl({maxWidth:85}))
+ map.on('webglcontextlost',()=>send({type:'failed'}))
+ map.on('error',e=>{if(!ready&&!e.tile)send({type:'failed'})})
+ map.once('load',()=>{ready=true;send({type:'ready'})})
+ new ResizeObserver(()=>{map.resize();fit()}).observe(map.getContainer())
+ window.addEventListener('message',event=>{
+  if(event.source!==parent||!ready)return
+  try{
+   if(event.data?.type==='route')route(event.data)
+   if(event.data?.type==='vehicle')move(event.data)
+  }catch{send({type:'failed'})}
+ })
+}catch{send({type:'failed'})}
+</script></body></html>

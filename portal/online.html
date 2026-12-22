@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; connect-src PROJECT_URL SOCKET_URL; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="google-site-verification" content="_z267X1o0xPlvN1OiXmuKhw_a2YJOTlkU3q6k0vlyaw" />
+<title>GreenCorridor AI | Jaipur Ambulance Dispatch Training</title>
+<meta name="description" content="Practice ambulance dispatch, traffic coordination and hospital handover in a shared Jaipur training simulation. For fictional exercises only.">
+<style>
+*{box-sizing:border-box}body{max-width:1050px;margin:auto;padding:20px;background:#eff4ee;color:#123f35;font:16px/1.5 system-ui}
+header{background:#103c35;color:white;padding:26px;border-radius:20px}header small{color:#f4cf86;letter-spacing:.13em}
+h1,h2,h3,p{margin:5px 0 12px}h1{font-size:clamp(28px,5vw,40px)}h2{font-size:21px}
+section,article,details{background:white;border-radius:16px;padding:18px;margin:14px 0;overflow-wrap:anywhere}
+article{border-left:5px solid #409876}summary{cursor:pointer;font-weight:bold}
+form,.row{display:flex;flex-wrap:wrap;align-items:end;gap:10px}label{flex:1 1 160px;min-width:0;font-weight:600}
+button,input,select{font:inherit;border:1px solid #94b5a9;border-radius:10px;padding:11px;background:white;color:inherit;min-height:46px}
+input,select{display:block;width:100%;margin-top:5px}button{background:#16604f;color:white;cursor:pointer}
+button:hover{background:#114335}button.secondary{background:#e9f2ed;color:#123f35}
+button:disabled{opacity:.55}output{display:block;margin:12px 0;font-weight:650}
+b.tag{display:inline-block;padding:4px 10px;background:#f9e9c9;border-radius:8px;text-transform:capitalize}
+[hidden]{display:none!important}#sync{margin-right:auto}#toolbar{margin-top:16px}
+@media(max-width:570px){body{padding:10px}section,article,header{padding:16px}label{flex-basis:100%}}
+ONLINE_THEME
+</style></head><body>
+<svg class="watermark" aria-hidden="true" focusable="false" width="100%" height="100%">
+<defs>
+<pattern id="corridorDoodles" width="360" height="300" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
+<g stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<!-- Ambulance, heart monitor, location pin and message -->
+<g transform="translate(19 22) rotate(-9 28 17)">
+<path d="M7 30H1V6Q1 3 5 3H35V30H17M35 10H46L55 22V30H51M41 30H35M40 14V22H54M14 15H24M19 10V20M24 3V1H30V3"/>
+<circle cx="12" cy="30" r="5"/><circle cx="46" cy="30" r="5"/></g>
+<path d="M133 55C95 28 126 16 133 29C143 14 169 36 133 55ZM112 39H126L130 33L135 45L139 39H154"/>
+<path d="M212 58Q183 25 210 20Q239 20 212 58ZM202 57Q188 66 211 66T222 57"/><circle cx="211" cy="34" r="5"/>
+<g transform="rotate(17 299 35)"><path d="M283 43Q270 19 301 18Q326 19 320 38Q317 50 299 49L286 57L289 47Z"/><path d="M289 33H290M299 33H300M309 33H310" stroke-width="4"/></g>
+<!-- Signal, Jaipur arches, first aid kit and paper plane -->
+<g transform="translate(23 90) rotate(18 11 20)"><rect width="22" height="42" rx="7"/><circle cx="11" cy="9" r="4"/><circle cx="11" cy="21" r="4"/><circle cx="11" cy="33" r="4"/><path d="M11 42V50M-4 8H-7L-4 13M26 8H29L26 13"/></g>
+<path d="M89 137H150M94 137V107H108V137M131 137V107H145V137M93 107Q93 100 101 97Q109 101 109 107M130 107Q130 100 138 97Q146 101 146 107M108 107V100H131V107M107 100Q107 91 120 85Q132 91 132 100ZM114 137V120Q114 115 120 112Q126 115 126 120V137M101 115V120M138 115V120M120 85V80"/>
+<g transform="translate(184 98) rotate(-13 22 16)"><rect width="44" height="33" rx="7"/><path d="M15 0V-6H29V0M22 10V23M15 16H29M6 1V32M38 1V32"/></g>
+<path d="M281 105L326 87L314 130L302 115L293 123V111ZM293 111L326 87L302 115"/>
+<path d="M283 120Q266 148 248 132T267 119" stroke-dasharray="3 6"/>
+<!-- Stethoscope, navigation, stopwatch and hospital -->
+<path d="M49 164L42 162Q32 186 47 191Q61 197 70 172L64 170M47 191Q38 212 56 215Q72 217 76 196"/><circle cx="77" cy="191" r="5"/>
+<g transform="rotate(13 145 192)"><path d="M145 168L163 211L145 201L126 211ZM145 179V201"/></g>
+<circle cx="222" cy="190" r="19"/><path d="M222 171V165M216 165H228M236 177L241 172M222 179V190L231 194M196 186H189M196 194H184"/>
+<g transform="translate(287 165) rotate(8 20 22)"><path d="M0 46H49M5 46V15H14M35 15H44V46M14 46V2H35V46M24 8V20M18 14H30M20 46V33H29V46M10 24V26M39 24V26M10 34V36M39 34V36"/></g>
+<!-- Radio, route, bandage and siren -->
+<g transform="translate(20 246) rotate(-12 14 19)"><rect width="27" height="39" rx="5"/><path d="M5 0V-13M17 0V-5H22V0M6 8H21V18H6ZM8 26H19M8 31H19"/></g>
+<circle cx="96" cy="270" r="5"/><circle cx="148" cy="246" r="5"/><path d="M101 270H132Q146 270 143 260Q142 254 129 254H120Q111 254 112 246T128 239L143 244" stroke-dasharray="4 5"/>
+<g transform="translate(181 253) rotate(-35 24 9)"><rect width="50" height="20" rx="10"/><path d="M17 1V19M33 1V19M7 10H8M12 7V8M12 13V14M38 7V8M38 13V14M43 10H44"/></g>
+<path d="M275 279H319V285H275ZM281 279L283 262Q285 251 297 251Q310 251 311 262L313 279M291 260Q288 263 288 269M297 243V236M277 251L271 245M317 251L323 245M321 265H328M273 265H266"/>
+<path d="M91 57V69M85 63H97M249 68L253 73L259 65M63 145L66 151L73 154L66 156L63 163L60 156L53 154L60 151ZM165 143V151M161 147H169M264 181V192M259 186H269M167 223L170 230L177 232L170 235L167 241L164 235L158 232L164 230ZM245 275V284M241 279H250M349 68V78M344 73H354"/>
+<circle cx="168" cy="19" r="3"/><circle cx="80" cy="231" r="3"/><circle cx="258" cy="26" r="2"/><circle cx="342" cy="137" r="3"/><circle cx="107" cy="183" r="2"/>
+</g></pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#corridorDoodles)"/>
+</svg>
+<span id="app-login" aria-hidden="true"></span>
+<header><svg class="route-art" aria-hidden="true" viewBox="0 0 320 180" fill="none">
+<g stroke="#baf6df" opacity=".16" stroke-width="2"><path d="M0 152H325M40 108H330M100 64H330M150 20H330M78 98V185M145 18V185M212 0V185M279 0V185M30 185L215 0M160 185L345 0"/></g>
+<path d="M-8 152H125Q145 152 145 132V84Q145 64 165 64H259Q279 64 279 44V-5" stroke="#80e2b9" stroke-width="4"/>
+<circle cx="78" cy="152" r="7" fill="#ffd184"/><circle cx="212" cy="64" r="16" fill="#dffbed"/><path d="M204 64H220M212 56V72" stroke="#11624e" stroke-width="4"/>
+</svg><small>JAIPUR / SHARED TRAINING</small><h1>GreenCorridor AI</h1>
+Fictional drills only. No ambulance is dispatched and no public signals are changed.<button id="openLogin" aria-label="Login" title="Sign in" aria-haspopup="dialog"></button></header>
+<dialog id="loginDialog" aria-label="Sign in"><button id="closeLogin" aria-label="Close">?</button></dialog>
+<div id="intro">
+<div class="welcome"><div><small>EMERGENCY RESPONSE SIMULATOR</small>
+<h2>One ambulance.<br>Six roles.<br><em>One shared drill.</em></h2>
+<p>Practice dispatch, handle a road closure in Jaipur and coordinate a hospital handover with your team, from phone or desktop.</p>
+<a href="#login">Join the exercise ↓</a></div>
+<svg viewBox="0 0 380 290" role="img" aria-label="Illustration of an ambulance taking the eastern bypass to SMS Hospital">
+<g fill="none" stroke="#c5d8d4" stroke-width="12"><path d="M16 55H359M15 145H356M16 229H360M66 10V276M172 9V275M302 9V275"/><path d="M16 275L352 8"/></g>
+<path d="M66 229H302V55H172" stroke="#077962" stroke-width="9" stroke-linejoin="round" fill="none"/>
+<circle cx="66" cy="229" r="11" fill="#efb043" stroke="#153d35" stroke-width="4"/>
+<g fill="#153d35" font-weight="bold" font-size="15"><text x="32" y="264">Durgapura</text><text x="16" y="34">SMS Hospital</text><text x="54" y="127">Road closed</text></g>
+<circle cx="172" cy="145" r="17" fill="#ae4d30"/><path stroke="#fff" stroke-width="6" d="M161 145h22"/>
+<rect x="148" y="31" width="48" height="48" rx="12" fill="#153d35"/><path stroke="white" stroke-width="8" d="M172 42v26M159 55h26"/>
+<g transform="translate(260 122)"><rect width="82" height="47" rx="10" fill="#fff" stroke="#163f36" stroke-width="4"/><path stroke="#08705a" stroke-width="7" d="M21 10v26M8 23h26"/><path fill="#163f36" d="M48 8h21v18H48z"/><circle cx="18" cy="48" r="9"/><circle cx="65" cy="48" r="9"/></g></svg></div>
+<div class="features"><div><b>01 · Request</b>Citizens submit a fictional case and dispatchers assign a driver.</div><div><b>02 · Coordinate</b>Drivers, traffic control and command follow a simulated route as roads change.</div><div><b>03 · Review</b>Confirm hospital receipt, rate the exercise and review activity with an administrator.</div></div></div>
+<section id="login"><div class="app-brand"><span aria-hidden="true" class="emblem"></span><h1>GreenCorridor AI</h1></div><h2 id="loginTitle">Join your training group</h2>
+<button hidden type="button" id="googleLogin">Continue with Google</button>
+<div hidden id="googleBrowser">For Google sign-in, open greencorridor-ai.netlify.app in Chrome. Your session will stay in Chrome.</div>
+<form id="auth"><label>Email<input type="email" name="email" autocomplete="username" required></label>
+<label>Password<span class="pass"><input id="password" name="password" autocomplete="current-password" type="password" required><button id="reveal" type="button" aria-label="Show password">Show</button></span></label>
+<button value="login">Sign in</button><button class="secondary" value="signup">Create account</button></form>
+<button type="button" class="secondary" id="forgot">Forgot password?</button>
+<form id="resetPassword" hidden>
+<label>New password<input id="newPassword" type="password" minlength="10" required autocomplete="new-password"></label>
+<label>Repeat password<input id="repeatPassword" type="password" minlength="10" required autocomplete="new-password"></label>
+<button>Update password</button><button type="button" class="secondary" id="cancelReset">Cancel</button>
+</form>
+<p id="signupHelp">New here? Create an account, confirm your email if asked, then sign in and wait for role approval. Use a separate account for each participant.</p></section>
+<div id="toolbar" hidden>
+<div class="identity"><span class="emblem"></span><div><strong>GreenCorridor <i>AI</i></strong><small>JAIPUR · TRAINING ONLY</small></div></div>
+<div class="tools"><button id="language" class="iconBtn" aria-label="Change language">हिन्दी</button><button id="theme" class="iconBtn" aria-label="Switch theme">Theme</button><button id="bell" class="iconBtn" aria-label="Activity">Activity</button></div>
+</div>
+<output id="flash" role="status"></output><output id="notice" role="status"></output>
+<div id="loading" hidden aria-label="Loading"><div></div><div></div><div></div></div>
+<div id="workspace" hidden>
+<div class="titleRow"><h1 id="roleTitle"></h1><span id="connection"></span><button hidden id="previewRoute" class="secondary">Preview Jaipur map</button></div>
+<div id="layout">
+<section id="tracker" hidden><div class="row"><h2 id="journeyHeading">Journey map</h2><b class="tag">Simulated · No GPS</b></div><label id="tripPicker">Follow trip<select id="follow"></select></label>
+<div id="mapModes" hidden><button id="streets" aria-pressed="true">Street map</button><button id="schematic" aria-pressed="false">Diagram</button></div>
+<div id="mapStatus" role="status"></div>
+<div id="streetHost" hidden></div>
+<div id="diagram"></div><div class="row"><button id="zoom" class="secondary">Follow vehicle</button><span id="progress"></span></div><p id="roadHint">Select a junction to inspect conditions.</p></section>
+<main id="board"></main>
+</div>
+<div id="updates" hidden><section><div class="row"><h2 id="alertCount">Activity</h2><button class="secondary" id="sounds">Sound off</button></div><div id="inbox"></div></section></div>
+<section id="account"><h2>Account</h2><p id="sync"></p>
+<form id="profile"><label>Display name<input id="displayName" maxlength="60" autocomplete="nickname" required></label><button>Save name</button></form>
+<p id="profileStatus" role="status"></p><div class="row"><button id="refresh" class="secondary">Refresh</button><button id="exit">Sign out</button></div></section>
+<nav id="nav" aria-label="Workspace"></nav>
+</div>
+<script>APP_SCRIPT</script></body></html>

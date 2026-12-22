@@ -1,0 +1,109 @@
+- Google shows an error
+- I pick an account but end up back at login
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="theme-color" content="#123f35">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<script defer src="/theme.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenCorridor AI · Team console</title>
+<link rel="stylesheet" href="/console/vendor/leaflet.css">
+<script defer src="/console/vendor/leaflet.js"></script>
+<script defer src="/console/operations.js"></script>
+<link rel="stylesheet" href="/console/style.css">
+<link rel="stylesheet" href="/theme.css">
+<script defer src="/console/app.js"></script>
+<header>
+  <nav id="nav"></nav>
+</header>
+<main>
+  <div class="notice">JAIPUR &nbsp; / &nbsp; TRAINING ONLY &nbsp; · &nbsp; Simulated signals and ETAs. Use fictional
+    data.</div>
+  <div id="home">
+    <div class="grid hero">
+      <section><small>EMERGENCY COORDINATION &nbsp; / &nbsp; INDIA</small>
+        <h1>Clearer roads for every ambulance.</h1>
+        <h2>Every Second Matters.</h2>
+        <p>Explore dispatch, driver updates and traffic coordination along Jaipur’s Tonk Road.</p><button
+          data-go="login">Sign in or try a role ↗</button> <button class="light" data-go="register">Register</button>
+      </section>
+      <article><small>ROUTE PREVIEW &nbsp; / &nbsp; 8.2 KM</small>
+        <h2>Durgapura → SMS Hospital</h2><svg viewBox="0 0 640 340"
+          class="w-full h-auto rounded-md border border-outline-variant bg-surface" role="img"
+          aria-label="Illustrative map of Tonk Road corridor in Jaipur showing cleared green signals toward SMS Hospital">
+          <!-- Subtle Jaipur block geometry -->
+          <rect x="24" y="24" width="110" height="72" rx="6" class="fill-surface-high"></rect>
+          <rect x="158" y="28" width="140" height="64" rx="6" class="fill-surface-high"></rect>
+          <rect x="332" y="22" width="120" height="76" rx="6" class="fill-surface-high"></rect>
+          <rect x="480" y="28" width="132" height="68" rx="6" class="fill-surface-high"></rect>
+          <rect x="32" y="196" width="128" height="96" rx="6" class="fill-surface-high"></rect>
+          <rect x="196" y="204" width="144" height="86" rx="6" class="fill-surface-high"></rect>
+          <rect x="372" y="198" width="116" height="92" rx="6" class="fill-surface-high"></rect>
+          <rect x="514" y="202" width="98" height="88" rx="6" class="fill-surface-high"></rect>
+
+          <!-- Secondary cream roads -->
+          <path d="M 0 148 L 640 148" stroke="#FCFAF6" stroke-width="22" fill="none"></path>
+          <path d="M 150 0 L 150 340" stroke="#FCFAF6" stroke-width="14" fill="none"></path>
+          <path d="M 316 0 L 316 340" stroke="#FCFAF6" stroke-width="14" fill="none"></path>
+          <path d="M 468 0 L 468 340" stroke="#FCFAF6" stroke-width="14" fill="none"></path>
+
+          <!-- Completed sage segment -->
+          <path d="M 64 148 L 220 148" stroke="#A3B18A" stroke-width="8" stroke-linecap="round" fill="none"></path>
+          <!-- Active confirmed green corridor -->
+          <path d="M 220 148 L 468 148" stroke="#26834A" stroke-width="8" stroke-linecap="round" fill="none"></path>
+          <!-- Upcoming selected olive route -->
+          <path d="M 468 148 L 572 148" stroke="#435B46" stroke-width="8" stroke-linecap="round" stroke-dasharray="10 8"
+            fill="none"></path>
+
+          <!-- Junction nodes -->
+          <circle cx="150" cy="148" r="9" fill="#A3B18A" stroke="#FCFAF6" stroke-width="3"></circle>
+          <circle cx="316" cy="148" r="10" fill="#26834A" stroke="#FCFAF6" stroke-width="3"></circle>
+          <circle cx="468" cy="148" r="10" fill="#D99A32" stroke="#FCFAF6" stroke-width="3"></circle>
+
+          <!-- Ambulance position -->
+          <g transform="translate(220, 148)">
+            <circle cx="0" cy="0" r="16" fill="#435B46" opacity="0.16"></circle>
+            <circle cx="0" cy="0" r="10" fill="#435B46" stroke="#FCFAF6" stroke-width="3"></circle>
+          </g>
+
+          <!-- Hospital destination marker -->
+          <g transform="translate(572, 148)">
+            <circle cx="0" cy="0" r="12" fill="#26834A" stroke="#FCFAF6" stroke-width="3"></circle>
+            <path d="M -4 0 L 4 0 M 0 -4 L 0 4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+          </g>
+
+          <!-- Map labels -->
+          <text x="150" y="122" text-anchor="middle" fill="#494741" font-family="Inter, sans-serif" font-size="11"
+            font-weight="500">Gopalpura Bypass</text>
+          <text x="316" y="122" text-anchor="middle" fill="#26834A" font-family="Inter, sans-serif" font-size="11"
+            font-weight="600">Gandhi Nagar (Cleared)</text>
+          <text x="468" y="122" text-anchor="middle" fill="#291800" font-family="Inter, sans-serif" font-size="11"
+            font-weight="600">Rambagh (Preparing)</text>
+          <text x="562" y="182" text-anchor="middle" fill="#292925" font-family="Manrope, sans-serif" font-size="11"
+            font-weight="700">SMS Trauma Centre</text>
+          <text x="220" y="182" text-anchor="middle" fill="#435B46" font-family="Manrope, sans-serif" font-size="11"
+            font-weight="700">RJ-14-PA-4821</text>
+        </svg>
+        <div class="row"><strong>9 min 10 s · Corridor</strong><span>15 min 50 s · Normal</span></div>
+      </article>
+    </div>
+    <div class="grid thirds">
+      <article><small>01 / DISPATCH</small>
+        <h3>Assign an ambulance</h3>Choose an available vehicle, destination and severity.
+      </article>
+      <article><small>02 / DRIVER</small>
+        <h3>Accept the trip</h3>Open the same vehicle in a second tab to follow its route.
+      </article>
+      <article><small>03 / TRAFFIC</small>
+        <h3>Monitor junctions</h3>See priority conflicts and restore normal timing in the simulator.
+      </article>
+    </div>
+  </div>
+  <div id="page"></div>
+  <div id="live"></div>
+  <div role="status" id="toast" hidden></div>
+</main>
+
+</html>

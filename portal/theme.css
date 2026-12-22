@@ -1,0 +1,58 @@
+html[data-night] body{--bg:#10211b;--ink:#dceade;--sage:#274639;--paper:#1d302b;--olive:#76a289;--muted:#b2cdb9}
+
+:root{--gc-ink:#123f35;--gc-primary:#116a50;--gc-bg:#f3f5ef;--gc-border:#d9e4db;--gc-surface:#fff;--gc-muted:#52675e;--gc-tint:#e0ede3}
+#preferences{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:var(--gc-ink);padding:12px max(4.5%,(100% - 1190px)/2);color:white;position:relative;z-index:20}
+#preferences .gc-options{display:flex;align-items:center;gap:6px}
+#preferences button,#preferences a{display:inline-flex;align-items:center;justify-content:center;font:600 14px/1.25 system-ui;padding:10px 13px;min-height:42px;background:#ffffff17;color:white;border:1px solid #ffffff19;border-radius:11px;text-decoration:none;cursor:pointer;width:auto;margin:0;box-shadow:none}
+#preferences .gc-home{margin-right:auto;padding:0;border:none;background:none;font-size:19px;letter-spacing:-.55px;gap:9px}
+#preferences .gc-home b{display:inline-grid;place-items:center;background:#e1f6db;color:#124c3c;border-radius:9px;width:33px;height:33px}
+#preferences a:hover,#preferences button:hover{background-color:#ffffff25}
+:focus-visible{outline:3px solid #d7972b;outline-offset:3px}
+html:not([data-night]) body:has(#live),html:not([data-night]) body:has(#roles),html:not([data-night]) body:has(#side){background:var(--gc-bg);color:var(--gc-ink);--paper:var(--gc-surface);--line:var(--gc-border);--green:var(--gc-primary);--muted:var(--gc-muted)}
+html:not([data-night]) :is(#live,#page,#side,#actions,#bottom,#detail,#home) :is(button:not(.light,.muted,.spot,.danger,[data-op="SOS"],[data-op="Suspend"]),.cta){background-color:var(--gc-primary)}
+:is(#live,#page,#side,#bottom,#detail,#home) :is(article,form),#roles .tile{border-radius:18px}
+:is(#live,#page,#side,#bottom,#detail,#actions,#home) :is(button:not(.leaflet-control),input:not([type=checkbox]),select){min-height:44px;border-radius:11px}
+#page button,#live button,#side button{max-width:100%;overflow-wrap:anywhere}
+#live .actions{margin-block:10px}
+#live .grid>article>button{margin:3px}
+header:has(#nav){padding-block:9px}
+#nav{gap:5px}
+#nav button{min-height:42px}
+#nav button.selected{background:#dcecdf;color:#174738}
+#page .operations,#live .grid{margin-bottom:18px}
+#page .grid,#live .grid{gap:16px}
+#page .stats>div{background:var(--gc-tint)}
+#page .stats,#metrics{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+:is(.row,.line,.actions,.buttons)>*{min-width:0;overflow-wrap:anywhere}
+#page .key,#legend{font-size:.85rem}
+@media(max-width:650px){
+ #preferences{padding:10px 4%;gap:6px}
+ #preferences .gc-options{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ #preferences .gc-options button{font-size:13px;width:100%;min-height:40px;padding:6px}
+ #preferences .gc-home{font-size:17px}
+ #nav{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:3px}
+ #nav button{flex-shrink:0}
+ body:has(#live) main,body:has(#side) main{width:92%}
+ #page .stats,#metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page #network,#map{height:325px}
+ #live .route b{width:1.55rem;line-height:1.55rem}
+ #page select,#side select,#page input,#side input{font-size:16px}
+ #page .actions button,#live .actions button,#side .buttons button{flex:1 1 122px}
+ #page,#live,#side,#bottom,.layout>div{min-width:0}
+}
+
+html[data-night]{color-scheme:dark;--paper:#1b302e;--green:#a2dfbf;--line:#3a504c;--muted:#bbccc7}
+html[data-night] body,html[data-night] main{background:#0e211e;color:#e0ede8}
+html[data-night] :is(article,form,header,.metric,.panel,.stats div){background:#1b302e;color:#e0ede8;border-color:#3b5450}
+html[data-night] :is(input,select,textarea,.light,.muted){background:#203d39!important;color:#edfff7!important;border-color:#567a71}
+html[data-night] :is(h1,h2,h3,strong,small,nav button,.brand,p,span,time,label,#status,.notice){color:#ddede7}
+html[data-night] :is(.spot:hover,.badge,nav .selected){background:#36554d}
+html[data-night] button:not(.spot,.danger){background:#245947;color:white}
+html[data-night] .leaflet-container{background:#263e39!important}
+html[data-night] .leaflet-tooltip span{color:#13372d}
+html[data-night] #nav .selected{color:#163d34}
+html[data-night] #page .stats>div{background:#1b302e}
+html[data-night] #status.error{color:#ffbcad}
+#connection{background:#872d23;color:white;text-align:center;padding:8px}
+#streetInfo{max-height:230px;overflow:auto}
+@media print{#preferences,#connection{display:none}}

@@ -1,0 +1,29 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS calls(
+ id INTEGER PRIMARY KEY, secret TEXT UNIQUE, pickup TEXT, severity INTEGER, category TEXT,
+ created INTEGER, lat REAL, lon REAL, trip INTEGER UNIQUE REFERENCES trips, cancelled INTEGER, rating INTEGER);
+CREATE TABLE IF NOT EXISTS observations(id INTEGER PRIMARY KEY, junction INTEGER, stamp INTEGER, density INTEGER);
+CREATE INDEX IF NOT EXISTS sample_time ON observations(junction,stamp);
+CREATE TABLE IF NOT EXISTS seals(id INTEGER PRIMARY KEY, digest TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS presence(uid INTEGER PRIMARY KEY, stamp INTEGER);
+CREATE TABLE IF NOT EXISTS driver_info(uid INTEGER PRIMARY KEY REFERENCES users, mobile TEXT UNIQUE, hospital TEXT);
+CREATE TABLE IF NOT EXISTS users(
+ id INTEGER PRIMARY KEY, name TEXT, email TEXT UNIQUE, password TEXT, role TEXT,
+ unit TEXT, status TEXT, seen INTEGER DEFAULT 0, prefs TEXT DEFAULT '{}');
+CREATE UNIQUE INDEX IF NOT EXISTS vehicle ON users(unit) WHERE role='driver' AND status='approved';
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, uid INTEGER REFERENCES users, expires INTEGER);
+CREATE TABLE IF NOT EXISTS trips(
+ id INTEGER PRIMARY KEY, hospital INTEGER REFERENCES users, driver INTEGER REFERENCES users,
+ pickup TEXT, destination TEXT, category TEXT, severity INTEGER, state TEXT DEFAULT 'requested',
+ created INTEGER, started INTEGER, ended INTEGER, paused INTEGER, delay INTEGER DEFAULT 0,
+ lat REAL, lon REAL, fix INTEGER);
+CREATE UNIQUE INDEX IF NOT EXISTS active ON trips(driver) WHERE ended IS NULL;
+CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, time INTEGER, actor INTEGER, message TEXT,
+ driver INTEGER, hospital INTEGER, priority INTEGER);
+
+CREATE TABLE IF NOT EXISTS bed_totals(name TEXT PRIMARY KEY, total INTEGER);
+CREATE TABLE IF NOT EXISTS facilities(name TEXT PRIMARY KEY, beds INTEGER, icu INTEGER, services TEXT, updated INTEGER);
+CREATE TABLE IF NOT EXISTS junctions(id INTEGER PRIMARY KEY, mode TEXT, density INTEGER, updated INTEGER);
+CREATE TABLE IF NOT EXISTS milestones(trip INTEGER REFERENCES trips, kind TEXT, stamp INTEGER, PRIMARY KEY(trip,kind));
+CREATE TABLE IF NOT EXISTS unavailable(uid INTEGER PRIMARY KEY REFERENCES users);
+CREATE TABLE IF NOT EXISTS resets(uid INTEGER PRIMARY KEY REFERENCES users, digest TEXT, expires INTEGER);

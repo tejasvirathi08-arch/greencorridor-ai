@@ -1,0 +1,29 @@
+services:
+  pilot:
+    build:
+      context: ..
+      dockerfile: pilot/Dockerfile
+    ports:
+      - "127.0.0.1:3100:3100"
+    environment:
+      PILOT_ORIGIN: ${PILOT_ORIGIN:?Set the private HTTPS origin}
+      PILOT_CERT: /run/secrets/server_cert
+      PILOT_KEY: /run/secrets/server_key
+      TOMTOM_KEY: ${TOMTOM_KEY:-}
+    secrets:
+      - server_cert
+      - server_key
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - exercise:/data
+    restart: unless-stopped
+volumes:
+  exercise:
+secrets:
+  server_cert:
+    file: ${CERT_FILE:?Provide an authorized TLS certificate}
+  server_key:
+    file: ${KEY_FILE:?Provide its private key}

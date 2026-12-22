@@ -1,0 +1,66 @@
+/* Full browser workspace. Tablets and narrow windows use the touch layout. */
+@media(min-width:930px){
+body[data-client=site][data-role]{padding:32px 36px 60px 236px;max-width:1600px}
+[data-client=site] #nav{position:fixed;left:max(0px,calc(50% - 800px));top:0;bottom:0;width:205px;padding:110px 13px 24px;border-right:1px solid var(--line);background:var(--panel);z-index:2}
+[data-client=site] #nav button{width:100%;font-size:15px;margin:6px 0;text-align:left}
+[data-client=site] .identity{position:fixed;left:max(16px,calc(50% - 784px));top:32px;z-index:3;gap:7px}
+[data-client=site] .identity strong{font-size:16px}
+[data-client=site] .identity small{font-size:9px;letter-spacing:.08em}
+[data-client=site] #toolbar{justify-content:flex-end;margin-bottom:-46px}
+[data-client=site] .tools{position:relative;z-index:3}
+[data-client=site] .titleRow{justify-content:flex-start;padding-right:220px;gap:20px;min-height:48px}
+[data-client=site] #flash:not(:empty),[data-client=site] #notice:not(:empty),[data-client=site] #loading:not([hidden]){margin:62px 0 14px}
+[data-client=site][data-tab=home] #layout:has(#tracker:not([hidden])){display:grid;grid-template-columns:minmax(330px,1.1fr) minmax(300px,1fr);align-items:start;gap:18px}
+[data-client=site] #tracker{position:sticky;top:16px}
+[data-client=site] #tracker #diagram svg{height:min(48vh,510px)}
+[data-client=site] .booking{display:grid;grid-template-columns:minmax(300px,1.2fr) minmax(245px,1fr);align-items:center;gap:0 28px}
+[data-client=site] .booking h2{align-self:end}
+[data-client=site] .booking form{display:grid;align-self:start}
+[data-client=site] .booking .miniMap{grid-row:span 2;margin:0}
+[data-client=site] .member{display:flex;gap:16px;align-items:center;justify-content:space-between}
+[data-client=site] .member p{margin:0;min-width:0}
+[data-client=site] .member form{min-width:255px}
+[data-client=site] .metrics .ico{display:none}
+[data-client=site] .accountPane,[data-client=site] #account,[data-client=site] #updates{max-width:760px}
+[data-client=site][data-role=command] .overview:has(.miniMap),[data-client=site][data-role=traffic] .overview:has(.miniMap){display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+[data-client=site] .overview:has(.miniMap)>.metrics{grid-column:1/-1}
+[data-client=site] .overview>.miniMap{grid-row:span 2}
+[data-client=site][data-role]:not([data-tab=home]) .overview{display:none}
+}
+@media(min-width:1200px){
+[data-client=site] .metrics .ico{display:block}
+[data-client=site][data-role=admin] #layout:not(:has(#tracker:not([hidden]))) .overview{grid-template-columns:1fr 1.2fr;gap:0 18px}
+[data-client=site][data-role=admin][data-tab=home] #layout:not(:has(#tracker:not([hidden]))) .overview{display:grid}
+[data-client=site][data-role=admin] .metrics{grid-column:1/-1}
+}
+#openLogin{display:none}
+#loginDialog{width:min(440px,94vw);max-height:92dvh;border:0;border-radius:22px;padding:0;color:#153d35;background:white}
+#loginDialog::backdrop{background:#052f29a8;backdrop-filter:blur(4px)}
+#closeLogin{position:absolute;right:12px;top:12px;border:0;background:#e2eee8;color:#153d35;padding:0;width:40px;min-height:40px;font-size:24px}
+#loginDialog #login{margin:0;border:none;box-shadow:none;padding:24px}
+#loginDialog h2{padding-right:34px}
+#loginDialog form{display:grid;grid-template-columns:1fr}
+#loginDialog p{font-size:14px;margin-bottom:0}
+#loginDialog #notice{margin:0 24px 22px}
+@media(min-width:930px){
+ body:has(#app-login:not(:target)):has(#intro:not([hidden])){padding-block:clamp(8px,2vh,20px)}
+ #app-login:not(:target)~#login,.welcome a{display:none}
+ #app-login:not(:target):not(.signed-in)~header{padding:clamp(10px,2vh,24px) 96px clamp(10px,2vh,24px) 26px}
+ #openLogin{display:grid;place-items:center;position:absolute;right:24px;top:50%;transform:translateY(-50%);gap:4px;padding:0;border:0;background:transparent;color:white;font-size:14px;line-height:18px}
+ #openLogin:hover svg{background:#f4cf86}
+ #openLogin svg{background:white;color:#103c35;border-radius:50%;width:46px;height:46px;padding:10px}
+ .welcome{padding:clamp(10px,3vh,38px) 24px}
+ .welcome svg{max-height:44dvh}
+ .welcome h2{font-size:min(5vw,7vh,62px);margin:1vh 0}
+ .features div{padding:clamp(10px,2vh,20px);font-size:clamp(14px,1.9vh,16px)}
+ body:not([data-role])>#notice:not(:empty){position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:white;padding:10px;border-radius:10px}
+}
+@media(min-width:930px) and (max-height:680px){
+ header h1{font-size:28px;margin:0}
+ .welcome{padding-block:8px}
+ .welcome p{font-size:14px;margin:0}
+ .features b{font-size:16px;margin:0}
+}
+@media(min-width:930px) and (max-height:560px){
+ .features{display:none}
+}

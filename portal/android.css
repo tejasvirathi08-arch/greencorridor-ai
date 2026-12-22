@@ -1,0 +1,54 @@
+/* Phone and APK. Keep the Android landing screen free of dashboard controls. */
+body[data-client=apk]:not([data-role]){min-height:100vh;padding:18px}
+body[data-client=apk][data-role]{max-width:760px}
+body[data-client=apk] #nav{position:fixed;left:0;right:0;bottom:0;z-index:5}
+@media(max-width:929px){
+body[data-role]{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:5}
+}
+:is(body[data-client=apk],body[data-client=site]) #nav{box-sizing:border-box}
+body[data-client=apk][data-role]{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
+@media(max-width:929px){
+#nav{display:flex;background:var(--panel);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));gap:4px;box-shadow:0 -6px 24px #081b2209}
+#nav button{flex:1;flex-direction:column;gap:4px;padding:9px 2px;font-size:12px;line-height:1.15}
+[data-role] .identity .emblem{width:36px;height:36px}
+[data-role] .identity{gap:6px}
+[data-role] .identity strong{font-size:16px}
+[data-role] .identity small{font-size:9px;letter-spacing:.07em}
+[data-role] .tools{gap:4px}
+[data-role] .tools button{padding:7px;min-width:41px;min-height:43px}
+[data-role] .metrics{gap:7px;margin-bottom:14px}
+[data-role] .metrics div{padding:12px 9px;border-radius:15px;font-size:12px}
+[data-role] .metrics strong{font-size:23px}
+[data-role] .metrics .ico{width:16px;height:16px}
+[data-role] :is(article,section){padding:16px}
+[data-role] #tracker{padding:12px}
+[data-role] #tracker #diagram svg{height:clamp(260px,42vh,420px)}
+[data-role] #tracker label{margin-top:8px}
+[data-role] #tracker #progress{font-size:13px}
+[data-role] .miniMap{height:406px}
+[data-role] .booking{padding-top:0;overflow:hidden;border-radius:24px}
+[data-role] .booking .miniMap{margin:0 -16px 18px;border:0;border-radius:0 0 20px 20px}
+[data-role] .booking form{display:grid;grid-template-columns:1fr 1fr}
+[data-role] .booking form label:first-child,[data-role] .booking form button{grid-column:1/-1}
+[data-role] .line{flex-wrap:wrap}
+[data-role] .titleRow{gap:8px;margin-bottom:14px}
+[data-role] #connection{font-size:12px;margin-left:5px}
+[data-role] #toolbar{margin-bottom:18px}
+[data-role=driver] #tracker #diagram svg{height:clamp(230px,38vh,420px)}
+[data-role=driver] article button{font-size:18px;min-height:58px}
+[data-role=driver] article:has(form){display:flex;flex-direction:column;align-items:start;gap:6px}
+[data-role=driver] article:has(form) :is(form,.steps,details){width:100%}
+[data-role=driver] article:has(form) .routeDetails{order:2}
+[data-role=driver] article:has(form) form{margin-bottom:8px}
+}
+@media(min-width:930px){
+[data-client=apk] #nav{display:flex;justify-content:center;background:var(--panel);border-top:1px solid var(--line);padding:12px}
+}
+@media(max-width:365px){
+[data-role] .identity strong{font-size:14px}
+[data-role] .identity .emblem,[data-role] .metrics .ico{display:none}
+[data-role] .booking form{display:block}
+[data-role] .booking label{display:block;margin-bottom:10px}
+#nav button{font-size:11px}
+}
