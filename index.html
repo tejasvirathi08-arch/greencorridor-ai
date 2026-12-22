@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; worker-src 'self'; frame-src 'self'; connect-src https://gqgmabllkokwfzwmjjly.supabase.co wss://gqgmabllkokwfzwmjjly.supabase.co; script-src 'sha256-UDaTSMRlZ1gAgA5vdmQlZ6VG7iYLJ3UhEg48+VT+mzQ='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://tile.openstreetmap.org; worker-src 'self'; frame-src 'self'; connect-src https://gqgmabllkokwfzwmjjly.supabase.co wss://gqgmabllkokwfzwmjjly.supabase.co; script-src 'sha256-2qqTKJlTC3wvbNXfBmCn1rybnnQZk8k+mVWtrWdS4i4='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="google-site-verification" content="_z267X1o0xPlvN1OiXmuKhw_a2YJOTlkU3q6k0vlyaw" />
 <title>GreenCorridor AI | Jaipur Ambulance Dispatch Training</title>
 <meta name="description" content="Practice ambulance dispatch, traffic coordination and hospital handover in a shared Jaipur training simulation. For fictional exercises only.">
@@ -351,6 +351,24 @@ body:not([data-theme=dark]) :is(.miniMap,#diagram){background-color:#ece6dc;back
 .miniMap .stop:before{background:#268651;box-shadow:0 0 0 4px #21834b30}
 .miniMap .stop.changed:before{background:#b3341e}
 
+#openOSM{margin:0 0 14px}
+#openOSM[hidden],#osmPanel[hidden],body:not([data-tab=home]) #openOSM{display:none!important}
+#osmPanel{padding:clamp(10px,2vw,22px);margin:0 0 18px}
+#osmPanel h2{margin:0}
+.osmNote,#osmStatus,#osmError{font-size:14px}
+#osmError:empty{display:none}
+#osmFocus{flex:1 1 165px;min-width:0;width:auto;margin:0}
+#osmCanvas{position:relative;overflow:hidden;isolation:isolate;height:clamp(320px,58vh,680px);background:#e4e8df;touch-action:none;cursor:grab;border:1px solid var(--line);border-radius:16px;margin:12px 0;user-select:none}
+#osmCanvas:active{cursor:grabbing}
+#osmTiles,#osmMarkers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#osmTiles img{position:absolute;width:256px;height:256px;max-width:none;border-radius:0}
+.osmZoom{position:absolute;top:12px;right:12px;display:grid;gap:4px}
+.osmZoom button{width:44px;height:44px;padding:0;background:#fff;color:#203a29;border:1px solid #ccc;font-size:22px;box-shadow:0 1px 6px #0002}
+#osmCanvas .osmCredit{position:absolute;bottom:0;right:0;background:#fffffff5;color:#114a43;padding:4px 7px;font:12px system-ui;text-decoration:underline}
+.osmDot{position:absolute;transform:translate(-50%,-50%);width:21px;height:21px;background:#1265c6;border:3px solid white;box-shadow:0 0 0 8px #1265c62e,0 2px 5px #0004;border-radius:50%;box-sizing:border-box}
+.osmDot.driver{background:#087548;box-shadow:0 0 0 8px #0875482e,0 2px 5px #0004}
+.osmDot span{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);background:#fff;color:#153d35;font:600 12px system-ui;border-radius:7px;padding:5px 8px;white-space:nowrap;box-shadow:0 1px 6px #0003}
+
 </style></head><body>
 <svg class="watermark" aria-hidden="true" focusable="false" width="100%" height="100%">
 <defs>
@@ -429,8 +447,20 @@ Fictional drills only. No ambulance is dispatched and no public signals are chan
 <div id="loading" hidden aria-label="Loading"><div></div><div></div><div></div></div>
 <div id="workspace" hidden>
 <div class="titleRow"><h1 id="roleTitle"></h1><span id="connection"></span><button hidden id="previewRoute" class="secondary">Preview Jaipur map</button></div>
+<button id="openOSM" aria-expanded="false" aria-controls="osmPanel" hidden>Live OSM map</button>
+<section id="osmPanel" hidden>
+<div class="row"><h2>OpenStreetMap</h2><span class="tag">GPS only &middot; No simulated positions</span></div>
+<p class="osmNote">My location stays on this device unless you separately enable driver sharing in Account. OpenStreetMap receives tile requests for the visible area.</p>
+<div class="row"><button id="locateOSM">My location</button><button id="jaipurOSM" class="secondary">Jaipur</button><select id="osmFocus" aria-label="Follow a live position"><option value="">Explore map</option></select></div>
+<div id="osmCanvas" tabindex="0" aria-label="OpenStreetMap. Drag or use arrow keys to pan. Use plus and minus to zoom.">
+<div id="osmTiles"></div><div id="osmMarkers"></div>
+<div class="osmZoom"><button id="osmPlus" aria-label="Zoom in">+</button><button id="osmMinus" aria-label="Zoom out">&minus;</button></div>
+<a class="osmCredit" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>
+</div>
+<p id="osmError" role="alert"></p><output id="osmStatus" aria-live="polite"></output>
+</section>
 <div id="layout">
-<section id="tracker" hidden><div class="row"><h2 id="journeyHeading">Journey map</h2><b class="tag">Simulated · No GPS</b></div><label id="tripPicker">Follow trip<select id="follow"></select></label>
+<section id="tracker" hidden><div class="row"><h2 id="journeyHeading">Journey map</h2><b class="tag">Simulated route</b></div><label id="tripPicker">Follow trip<select id="follow"></select></label>
 <div id="routeBrief" hidden></div><div id="mapModes" hidden><button id="streets" aria-pressed="true">Street map</button><button id="schematic" aria-pressed="false">Diagram</button></div>
 <div id="mapStatus" role="status"></div>
 <div id="streetHost" hidden></div>
@@ -527,6 +557,7 @@ function setTheme(){
 }
 function activate(next,top=true){
  tab=next
+ if(next!=='home')liveOSM.close()
  if(!document.body)return
  document.body.dataset.tab=tab
  if(tab==='alerts'){unread=false;byId('bell').classList.remove('unread')}
@@ -1789,6 +1820,7 @@ function stopGPS(){
 }
 let fixTimeout
 function syncGPS(s){
+ liveOSM.sync(s)
  if(typeof clearTimeout==='function')clearTimeout(fixTimeout)
  if(s.fixes?.length){
   fixTimeout=setTimeout(()=>{
@@ -1825,10 +1857,11 @@ byId('gps').onclick=()=>{
    await rpc('gps',{id:tripId,lat,lon,accuracy})
    if(version===watchVersion)byId('fix').textContent='Shared at '+new Date().toLocaleTimeString()+' ±'+Math.ceil(accuracy)+' m'
   }catch{if(version===watchVersion){stopGPS();notice.textContent='GPS sharing failed. Check workspace setup.'}}
- },()=>{if(version===watchVersion){stopGPS();notice.textContent='Location unavailable. Check browser permissions.'}},{enableHighAccuracy:true,timeout:20000,maximumAge:5000})
+ },()=>{if(version===watchVersion){stopGPS();notice.textContent='Allow location in Android or browser settings, then tap Start GPS sharing again.'}},{enableHighAccuracy:true,timeout:20000,maximumAge:5000})
 }
 document.addEventListener?.('visibilitychange',()=>{if(document.hidden)stopGPS()})
 function resetFeatures(){
+ liveOSM.sync({})
  if(typeof clearTimeout==='function')clearTimeout(fixTimeout)
  cancelVerification?.()
  stopGPS()
@@ -1858,6 +1891,179 @@ async function managePush(enable,turn){
 }
 byId('subscribe').onclick=()=>perform(turn=>managePush(true,turn))
 byId('unsubscribe').onclick=()=>perform(turn=>managePush(false,turn))
+
+﻿// Slippy map in the authenticated document. The simulation iframe never sees GPS.
+const liveOSM=(()=>{
+ const panel=byId('osmPanel'),toggle=byId('openOSM'),canvas=byId('osmCanvas')
+ const focus=byId('osmFocus'),locate=byId('locateOSM'),status=byId('osmStatus'),error=byId('osmError')
+ const tiles=new Map(),pointers=new Map()
+ const clamp=(n,min,max)=>Math.min(max,Math.max(min,n))
+ const project=(lat,lon)=>[(lon+180)/360,(1-Math.asinh(Math.tan(clamp(lat,-85.05112878,85.05112878)*Math.PI/180))/Math.PI)/2]
+ const jaipur=()=>project(26.91,75.8)
+ let centre=jaipur(),zoom=12,active=false,local=null,shared=[],tracking=null,timer,serial=0,pinch=0
+ const world=()=>256*2**zoom
+ const valid=p=>Number.isFinite(p.lat)&&Math.abs(p.lat)<=90&&Number.isFinite(p.lon)&&Math.abs(p.lon)<=180&&Number.isFinite(p.accuracy)&&p.accuracy>=0&&Math.abs(Date.now()-p.time)<30000
+ const positions=()=>[...(local?[local]:[]),...shared].filter(valid)
+ function paint(){
+  if(!active)return
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  const size=world(),n=2**zoom
+  centre=[((centre[0]%1)+1)%1,clamp(centre[1],0,1)]
+  const left=Math.round(centre[0]*size-w/2),top=Math.round(centre[1]*size-h/2)
+  const visible=new Set()
+  for(let x=Math.floor(left/256);x*256<left+w;x++){
+   for(let y=Math.max(0,Math.floor(top/256));y<n&&y*256<top+h;y++){
+    const id=[zoom,x,y].join('/')
+    visible.add(id)
+    let img=tiles.get(id)
+    if(!img){
+     img=document.createElement('img')
+     img.alt=''
+     img.draggable=false
+     img.referrerPolicy='strict-origin'
+     img.onerror=()=>{if(tiles.has(id))error.textContent='Street tiles unavailable. Check your connection or use the route diagram.'}
+     img.src='https://tile.openstreetmap.org/'+zoom+'/'+((x%n+n)%n)+'/'+y+'.png'
+     byId('osmTiles').append(img)
+     tiles.set(id,img)
+    }
+    img.style.left=x*256-left+'px'
+    img.style.top=y*256-top+'px'
+   }
+  }
+  for(const [id,img] of tiles)if(!visible.has(id)){img.remove();tiles.delete(id)}
+  const marks=byId('osmMarkers')
+  marks.replaceChildren()
+  for(const p of positions()){
+   const [x,y]=project(p.lat,p.lon)
+   const dot=document.createElement('div'),label=document.createElement('span')
+   label.textContent=p.label+' · ±'+Math.ceil(p.accuracy)+' m'
+   dot.className=p.id==='me'?'osmDot':'osmDot driver'
+   dot.style.left=Math.round((x+Math.round(centre[0]-x))*size-left)+'px'
+   dot.style.top=Math.round(y*size-top)+'px'
+   dot.append(label)
+   marks.append(dot)
+  }
+  byId('osmPlus').disabled=zoom>=19
+  byId('osmMinus').disabled=zoom<=3
+ }
+ function refresh(){
+  if(!active)return
+  const points=positions(),selected=focus.value
+  const options='<option value="">Explore map</option>'+points.map(p=>'<option value="'+esc(p.id)+'">Follow '+esc(p.label)+'</option>').join('')
+  if(focus.innerHTML!==options)focus.innerHTML=options
+  const target=points.find(p=>p.id===selected)
+  focus.value=target?target.id:''
+  if(target)centre=project(target.lat,target.lon)
+  status.textContent=points.length?points.map(p=>p.label+' · '+new Date(p.time).toLocaleTimeString()).join(' / '):tracking!==null?'Waiting for a fresh GPS fix…':'No live positions. Tap My location or wait for an assigned driver to share.'
+  paint()
+ }
+ function changeZoom(delta){
+  zoom=clamp(zoom+delta,3,19)
+  paint()
+ }
+ function pan(dx,dy){
+  focus.value=''
+  centre=[centre[0]-dx/world(),centre[1]-dy/world()]
+  paint()
+ }
+ function stop(){
+  serial++
+  if(tracking!==null)navigator.geolocation.clearWatch(tracking)
+  tracking=local=null
+  locate.textContent='My location'
+ }
+ function close(){
+  if(!active)return
+  active=false
+  stop()
+  clearInterval(timer)
+  pointers.clear()
+  for(const img of tiles.values())img.remove()
+  tiles.clear()
+  byId('osmMarkers').replaceChildren()
+  focus.innerHTML='<option value="">Explore map</option>'
+  status.textContent=error.textContent=''
+  panel.hidden=true
+  toggle.textContent='Live OSM map'
+  toggle.setAttribute('aria-expanded','false')
+ }
+ toggle.onclick=()=>{
+  if(active)return close()
+  if(toggle.hidden)return
+  active=true
+  panel.hidden=false
+  toggle.textContent='Close live map'
+  toggle.setAttribute('aria-expanded','true')
+  centre=jaipur();zoom=12
+  refresh()
+  timer=setInterval(refresh,3000)
+ }
+ locate.onclick=()=>{
+  if(!active)return
+  if(tracking!==null){stop();refresh();return}
+  if(!navigator.geolocation){error.textContent='Location is unavailable on this device.';return}
+  error.textContent=''
+  const version=++serial
+  locate.textContent='Stop location'
+  let first=true
+  tracking=navigator.geolocation.watchPosition(p=>{
+   if(version!==serial||document.hidden)return
+   const point={id:'me',label:'You',lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy,time:p.timestamp}
+   if(!valid(point))return
+   local=point
+   if(first){
+    first=false
+    zoom=point.accuracy>500?13:16
+    refresh()
+    focus.value='me'
+   }
+   refresh()
+  },e=>{
+   if(version!==serial)return
+   stop()
+   error.textContent=e.code===1?'Allow location in browser or Android settings, then tap My location again.':'GPS fix unavailable. Check location services and retry.'
+   refresh()
+  },{enableHighAccuracy:true,maximumAge:5000,timeout:20000})
+  refresh()
+ }
+ focus.onchange=()=>{if(focus.value)zoom=16;refresh()}
+ byId('jaipurOSM').onclick=()=>{focus.value='';centre=jaipur();zoom=12;paint()}
+ byId('osmPlus').onclick=()=>changeZoom(1)
+ byId('osmMinus').onclick=()=>changeZoom(-1)
+ const separation=()=>{const [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
+ canvas.onpointerdown=e=>{
+  if(e.target!==canvas)return
+  canvas.setPointerCapture(e.pointerId)
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  if(pointers.size===2)pinch=separation()
+ }
+ canvas.onpointermove=e=>{
+  const old=pointers.get(e.pointerId)
+  if(!old)return
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  if(pointers.size===1)pan(e.clientX-old.x,e.clientY-old.y)
+  if(pointers.size===2){
+   const d=separation()
+   if(d>pinch*1.5||d<pinch/1.5){changeZoom(d>pinch?1:-1);pinch=d}
+  }
+ }
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>pointers.delete(e.pointerId)
+ canvas.onkeydown=e=>{
+  const movement={ArrowUp:[0,80],ArrowDown:[0,-80],ArrowLeft:[80,0],ArrowRight:[-80,0]}[e.key]
+  if(movement){e.preventDefault();pan(...movement)}
+  if(e.key==='+'||e.key==='-')changeZoom(e.key==='+'?1:-1)
+ }
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(paint).observe(canvas)
+ document.addEventListener?.('visibilitychange',()=>{if(document.hidden)close()})
+ function sync(s){
+  toggle.hidden=!Object.hasOwn(screens,s.role)
+  shared=['admin','command'].includes(s.role)?(s.fixes||[]).map(f=>({...f,time:Date.parse(f.stamp),label:'Trip '+String(f.id).slice(0,8)})):[]
+  if(toggle.hidden)close()
+  else refresh()
+ }
+ return {sync,close,project}
+})()
 
 // Aggregate action names only. No account identifiers or location records.
 function reportRows(events){
